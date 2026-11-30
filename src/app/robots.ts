@@ -1,7 +1,20 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/brand";
 
-const privatePaths = ["/api/", "/dashboard/", "/bugun", "/admin", "/oturum", "/profil", "/odeme"];
+const privatePaths = [
+  "/api/",
+  "/bugun",
+  "/admin",
+  "/oturum",
+  "/profil",
+  "/odeme",
+  "/baglac",
+  "/kelime",
+  "/hatalar",
+  "/ilerleme",
+  "/rapor",
+  "/setler",
+];
 
 /** Allow general crawlers + major AI/GEO bots; keep study/account/API routes private. */
 export default function robots(): MetadataRoute.Robots {
@@ -15,6 +28,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "OAI-SearchBot",
         allow: "/",
+        disallow: privatePaths,
       },
       {
         userAgent: "GPTBot",
@@ -29,6 +43,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "PerplexityBot",
         allow: "/",
+        disallow: privatePaths,
       },
       {
         userAgent: "ClaudeBot",
@@ -52,6 +67,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl.replace(/^https?:\/\//, ""),
   };
 }

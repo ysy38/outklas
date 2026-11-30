@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PendingButton } from "@/components/pending-button";
+import { trackEvent } from "@/lib/analytics";
 import { signInAction, signUpAction } from "@/server/actions";
 
 export function AuthForm({ initialMode = "login", next }: { initialMode?: "login" | "register"; next?: string }) {
@@ -13,7 +14,11 @@ export function AuthForm({ initialMode = "login", next }: { initialMode?: "login
   async function submit(formData: FormData) {
     setError(null);
     const result = login ? await signInAction(formData) : await signUpAction(formData);
-    if (result?.error) setError(result.error);
+    if (result?.error) {
+      setError(result.error);
+      return;
+    }
+    trackEvent(login ? "login" : "sign_up", { method: "email" });
   }
 
   return (

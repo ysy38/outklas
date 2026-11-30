@@ -15,7 +15,7 @@ const display = Plus_Jakarta_Sans({
 const logo = Unbounded({ subsets: ["latin"], weight: ["700"], variable: "--font-unbounded" });
 
 /** Google Analytics 4 measurement ID (gtag). */
-const GA_ID = "G-D52NHW86M0";
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-D52NHW86M0";
 
 const description =
   "Türkiye’de YDS, e-YDS, YÖKDİL ve e-YÖKDİL hazırlığı: Cümle Röntgeni, kişisel teşhis ve günlük adaptif plan. Video izlemeden isabetli çalış. ÖSYM formatına kalibre.";
@@ -28,23 +28,6 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: brand.wordmark,
-  keywords: [
-    "YDS hazırlık Türkiye",
-    "e-YDS hazırlık",
-    "YÖKDİL hazırlık",
-    "e-YÖKDİL",
-    "YÖKDİL Sağlık",
-    "YÖKDİL Sosyal",
-    "YÖKDİL Fen",
-    "YDS çalışma programı",
-    "video izlemeden YÖKDİL hazırlık",
-    "YÖKDİL Sağlık cümle analizi",
-    "50 puandan 70 puana YDS",
-    "e-YDS süre yönetimi",
-    "Cümle Röntgeni",
-    "ÖSYM YDS",
-    "outklas",
-  ],
   // ?v= busts stale Starc favicon/OG caches (Google + browsers still hold the old blue mark).
   icons: {
     icon: [
@@ -91,13 +74,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="tr" className={`dark ${sans.variable} ${serif.variable} ${display.variable} ${logo.variable}`} suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}');
+            if (window.location.hostname === 'outklas.com' && !window.location.pathname.startsWith('/admin')) {
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function(){dataLayer.push(arguments);};
+              var s = document.createElement('script');
+              s.async = true;
+              s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
+              document.head.appendChild(s);
+              window.gtag('js', new Date());
+              window.gtag('config', '${GA_ID}');
+            }
           `}
         </Script>
         <Script id="theme" strategy="beforeInteractive">

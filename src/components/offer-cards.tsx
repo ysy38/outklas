@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { checkoutHref, launchActive, launchLabel, offers, priceFor, recommendedPlan, tl } from "@/content/offers";
+import { trackEvent } from "@/lib/analytics";
 import type { CheckoutPlan, Tier } from "@/modules/billing/entitlement";
 
 export function OfferCards({ signedIn, tier = "free", daysLeft }: { signedIn: boolean; tier?: Tier; daysLeft?: number | null }) {
@@ -55,6 +58,8 @@ export function OfferCards({ signedIn, tier = "free", daysLeft }: { signedIn: bo
             <p className={`mt-5 text-sm font-medium ${featured ? "text-[#f4f3eb]" : ""}`}>{offer.tagline}</p>
             <Link
               href={checkoutHref(plan, signedIn)}
+              rel={signedIn ? undefined : "nofollow"}
+              onClick={() => trackEvent("begin_checkout", { plan, value: price, currency: "TRY" })}
               className={
                 featured
                   ? "shine mt-4 rounded-full bg-pine px-5 py-3 text-center font-semibold text-pine-ink transition hover:-translate-y-0.5"

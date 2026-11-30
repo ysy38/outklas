@@ -204,7 +204,7 @@ export const taktikler: Article = {
     {
       question: "Taktikle 70 alınır mı?",
       answer:
-        "Taktik bildiğini puana çevirir, bilmediğinin yerini tutmaz. Seviye testinde kelime ve dil bilgisinde çok puan kaybediyorsan önce oraya çalış; taktik en çok bu temel oturduktan sonra fark yaratıyor. Hedefe göre hangi bölümden kaç doğru gerektiğini [70, 80, 90 sayfasında](/yds-70-80-90-nasil-alinir) bulabilirsin.",
+        "Taktik bildiğini puana çevirir, bilmediğinin yerini tutmaz. Seviye testinde kelime ve dil bilgisinde çok puan kaybediyorsan önce oraya çalış; taktik en çok bu temel oturduktan sonra fark yaratıyor. Hedefe göre hangi bölümden kaç doğru gerektiğini [YDS’de 70, 80 ve 90 nasıl alınır rehberinde](/yds-70-80-90-nasil-alinir) bulabilirsin.",
     },
   ],
   sources: ["osym", "hyland-1998", "bjork-2013", "roediger-2006"],

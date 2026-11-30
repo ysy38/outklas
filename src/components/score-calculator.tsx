@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { yokdilBands } from "@/content/yokdil";
 import { ydsBlueprint } from "@/modules/exam/blueprint";
 import { YDS_QUESTIONS, nextYdsLevel, ydsLevel, ydsPoints } from "@/modules/exam/yds-points";
@@ -44,6 +45,14 @@ export function ScoreCalculator() {
   const level = ydsLevel(score);
   const next = nextYdsLevel(total, valid);
   const each = ydsPoints(1, valid);
+  const trackedRef = useRef(false);
+
+  useEffect(() => {
+    if (hasInput && !trackedRef.current) {
+      trackedRef.current = true;
+      trackEvent("score_calculate", { paper, mode });
+    }
+  }, [hasInput, paper, mode]);
 
   function set(row: Row, value: number) {
     const clamped = Math.max(0, Math.min(row.count, Math.floor(value)));

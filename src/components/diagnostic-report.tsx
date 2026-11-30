@@ -189,6 +189,7 @@ export function DiagnosticReport({ report, tier, signedIn }: { report: Report; t
           </p>
           <Link
             href={signedIn ? "/kelime" : "/giris?kayit=1"}
+            rel={signedIn ? undefined : "nofollow"}
             className="mt-5 inline-block rounded-full border border-pine px-5 py-3 text-pine transition hover:bg-pine hover:text-cream"
           >
             {signedIn ? "Bugünün kelimelerine başla" : "Ücretsiz hesabımı oluştur"}

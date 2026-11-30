@@ -11,8 +11,8 @@ import { currentProfile } from "@/server/auth";
 import { entitlementFor } from "@/server/sessions";
 
 export const metadata: Metadata = {
-  title: "Fiyat",
-  description: `Cümle Röntgeni ücretsiz. Sprint ${tl(brand.prices.gelisim)} TL / ${brand.accessDays.gelisim} gün, Kamp ${tl(brand.prices.kamp)} TL / ${brand.accessDays.kamp} gün. Tek ödeme, abonelik yok, KDV dahil.`,
+  title: "YDS & YÖKDİL Hazırlık Paketleri ve Fiyatları",
+  description: `Ücretsiz seviye testi ve Cümle Röntgeni ile başla. Sprint (${tl(brand.prices.gelisim)} TL / ${brand.accessDays.gelisim} gün) veya Kamp (${tl(brand.prices.kamp)} TL / ${brand.accessDays.kamp} gün). Tek ödeme, abonelik yok, KDV dahil.`,
   alternates: { canonical: "/fiyat" },
 };
 

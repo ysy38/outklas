@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { asExam, blueprintFor } from "@/modules/exam/blueprint";
 import { distractorText } from "@/content/labels";
+import { trackEvent, type AnalyticsEventName } from "@/lib/analytics";
 import { answerAction, flagAction, submitAction } from "@/server/actions";
 
 type Choice = { id: string; body: string };
@@ -63,6 +64,15 @@ export function SessionPlayer({
   const [finishing, setFinishing] = useState(false);
   const item = items[index];
 
+  const startEventFor = (m: string): AnalyticsEventName =>
+    m === "diagnostic" ? "diagnostic_start" : m === "simulator" ? "simulator_start" : "practice_start";
+  const completeEventFor = (m: string): AnalyticsEventName =>
+    m === "diagnostic" ? "diagnostic_complete" : m === "simulator" ? "simulator_complete" : "practice_complete";
+
+  useEffect(() => {
+    trackEvent(startEventFor(mode), { session_id: sessionId, exam: exam ?? "yds", question_count: items.length });
+  }, [sessionId, mode, exam, items.length]);
+
   useEffect(() => {
     const initialSelected: Record<string, string> = {};
     const initialFlags: Record<string, boolean> = {};
@@ -116,12 +126,16 @@ export function SessionPlayer({
     if (result && "reveal" in result && result.reveal) {
       setReveals((current) => ({ ...current, [item.id]: result.reveal as Reveal }));
     }
-    if (result && "submitted" in result && result.submitted) router.push(`/oturum/${sessionId}/sonuc`);
+    if (result && "submitted" in result && result.submitted) {
+      trackEvent(completeEventFor(mode), { session_id: sessionId, exam: exam ?? "yds" });
+      router.push(`/oturum/${sessionId}/sonuc`);
+    }
   }
 
   async function finish() {
     if (finishing) return;
     setFinishing(true);
+    trackEvent(completeEventFor(mode), { session_id: sessionId, exam: exam ?? "yds" });
     await submitAction(sessionId);
   }
 

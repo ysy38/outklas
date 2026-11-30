@@ -5,9 +5,9 @@ export const celdiriciTespiti: Article = {
   eyebrow: "YDS · YÖKDİL · Çeldirici Analizi",
   title: "YDS ve YÖKDİL’de İki Şık Arasında Kalma Sorunu:",
   accent: "Çeldirici Nasıl Tespit Edilir?",
-  metaTitle: "YDS ve YÖKDİL’de İki Şık Arasında Kalma Sorunu: Çeldirici Nasıl Tespit Edilir?",
+  metaTitle: "YDS’de İki Şık Arasında Kalma: Çeldirici Nasıl Elenir?",
   description:
-    "YDS ve YÖKDİL'de iki şık arasında kalma sorununu çözmek için dilbilgisel, sözdizimsel ve anlamsal çeldirici tespit yöntemleri ve örnek soru otopsisi.",
+    "YDS ve YÖKDİL'de iki şık arasında kalma sorununu bitir. ÖSYM'nin 3 çeldirici tuzağını (dilbilgisel, sözdizimsel, anlamsal) örnek soru otopsisiyle öğren.",
   lead:
     "Sınav salonunda o anı mutlaka yaşamışsınızdır: Cümle tamamlama veya paragraf sorusunu okursunuz, beş şıktan üçünü yirmi saniyede elersiniz ama kalan iki şık arasında iki dakika boyunca gidip gelirsiniz. İkisi de kulağa mantıklı gelir, ikisinin de kelimelerini biliyorsunuzdur. Sonunda birini işaretlersiniz ve cevap anahtarına baktığınızda yine diğerinin doğru olduğunu görürsünüz.\n\nBu durum kelime eksiğinden ya da dikkatsizlikten kaynaklanmaz. Doğrudan ÖSYM’nin soru yazım tekniğiyle, yani çeldirici mühendisliğiyle ilgilidir.\n\nÇeldirici (distractor), çoktan seçmeli bir sınavda konuya yüzeysel hakim olan adayı doğru cevaptan uzaklaştırmak için kasıtlı olarak kurgulanmış yanlış seçenektir. YDS ve YÖKDİL hazırlığını klasik soru bankalarından ayıran Outklas (outklas.com) yaklaşımında bu yanlış seçenekler rastgele hatalar olarak değil; dilbilgisel, sözdizimsel ve anlamsal olmak üzere üç farklı tuzak katmanı olarak ele alınır. Bir soruda hangi katmana yenildiğinizi görmediğiniz sürece, binlerce soru çözseniz bile aynı tuzağa tekrar tekrar düşersiniz.",
   sections: [
