@@ -54,6 +54,7 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "TR",
     "geo.placename": "Türkiye",
+    "business-profile-verification": "nDfkmo-KGrYxfCiziq5-mPWrCRxnd0VDh_gMjpLfT3g",
   },
 };
 
