@@ -14,7 +14,7 @@ import { factoryItems } from "./factory-pack";
 import { factoryLessons } from "./factory-lessons";
 import { bandItems, bandLessons } from "./factory-bands";
 import { initSql } from "./init-sql";
-import { answers, choices, drillAnswers, errorMastery, events, itemSkills, itemVocabulary, items, mastery, plans, profiles, reviews, sessionItems, sessions, skills, stimuli as stimuliTable, subscriptions, vocabulary, vocabLinks } from "./schema";
+import { answers, authChallenges, authMail, choices, drillAnswers, errorMastery, events, itemSkills, itemVocabulary, items, mastery, plans, profiles, reviews, sessionItems, sessions, skills, stimuli as stimuliTable, subscriptions, vocabulary, vocabLinks } from "./schema";
 
 type AppDb = PgliteDatabase;
 
@@ -24,6 +24,20 @@ let ready: Promise<AppDb> | null = null;
 async function migrate(db: AppDb) {
   for (const statement of initSql.split(";").map((part) => part.trim()).filter(Boolean)) {
     await db.execute(sql.raw(statement));
+  }
+}
+
+/** The browser key cannot read the bank or learner rows. The server connects as the table owner, so this does not affect the app. */
+async function lockPublicApi(db: AppDb) {
+  try {
+    const result = (await db.execute(sql`select 1 as ok from pg_roles where rolname = 'anon'`)) as unknown;
+    const rows = Array.isArray(result) ? result : ((result as { rows?: unknown[] }).rows ?? []);
+    if (rows.length === 0) return;
+    await db.execute(sql`REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, anon, authenticated`);
+    await db.execute(sql`REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM PUBLIC, anon, authenticated`);
+    await db.execute(sql`ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM PUBLIC, anon, authenticated`);
+  } catch {
+    // A local database without the Data API roles keeps working.
   }
 }
 
@@ -256,12 +270,16 @@ async function syncSkillWeights(db: AppDb) {
 
 /** Full migrate, seed and pack sync only when the schema or content version changes. */
 async function prepare(db: AppDb) {
-  if ((await storedVersion(db)) === schemaVersion) return;
+  if ((await storedVersion(db)) === schemaVersion) {
+    await lockPublicApi(db);
+    return;
+  }
   await migrate(db);
   await seed(db);
   await syncPack(db);
   await syncFactory(db);
   await syncSkillWeights(db);
+  await lockPublicApi(db);
   await db.execute(
     sql`insert into app_meta (key, value) values ('schema', ${schemaVersion}) on conflict (key) do update set value = excluded.value`,
   );
@@ -385,4 +403,4 @@ export async function publishedPool(scope: "study" | "mock" = "study"): Promise<
   return mapped;
 }
 
-export { and, asc, desc, eq, gte, inArray, lt, sql, answers, choices, drillAnswers, errorMastery, events, itemSkills, items, mastery, plans, profiles, reviews, sessionItems, sessions, skills, subscriptions, vocabulary, vocabLinks, stimuliTable };
+export { and, asc, desc, eq, gte, inArray, lt, sql, answers, authChallenges, authMail, choices, drillAnswers, errorMastery, events, itemSkills, items, mastery, plans, profiles, reviews, sessionItems, sessions, skills, subscriptions, vocabulary, vocabLinks, stimuliTable };

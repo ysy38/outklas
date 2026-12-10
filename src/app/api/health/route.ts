@@ -1,4 +1,5 @@
 import { databaseInfo, getDb, sql } from "@/db/client";
+import { allowUse } from "@/server/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export async function GET() {
   const started = Date.now();
   const info = databaseInfo();
   const region = process.env.VERCEL_REGION ?? null;
+  if (!(await allowUse("health"))) return Response.json({ ok: false, ...info, region }, { status: 429 });
   try {
     const db = await getDb();
     await db.execute(sql`select 1`);

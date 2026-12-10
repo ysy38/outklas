@@ -30,8 +30,24 @@ import {
   subscriptions,
 } from "@/db/client";
 import { getGuestId, claimGuest } from "./auth";
+import { allowUse } from "./rate-limit";
 
 export type Mode = "diagnostic" | "practice" | "simulator";
+
+export const practiceQuestionCap = 40;
+
+/** Published ids only, and never more than one day's work, even if the caller sends the whole bank. */
+export function practiceIdsWithinCap(requested: string[], allowed: ReadonlySet<string>): string[] {
+  const unique: string[] = [];
+  const seen = new Set<string>();
+  for (const id of requested) {
+    if (unique.length >= practiceQuestionCap) break;
+    if (!allowed.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    unique.push(id);
+  }
+  return unique;
+}
 
 function todayKey(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
@@ -98,6 +114,7 @@ export async function createSession(input: {
   profileId: string | null;
   itemIds?: string[];
 }): Promise<{ id?: string; error?: string; paywall?: boolean }> {
+  if (!(await allowUse("session"))) return { error: "Çok sık yeni çalışma açtın. Biraz sonra devam edebilirsin." };
   const [guestId, access, exam, pool] = await Promise.all([
     getGuestId(),
     entitlementFor(input.profileId),
@@ -127,14 +144,13 @@ export async function createSession(input: {
     if (picked.length !== 80) return { error: "Deneme şu an hazırlanamadı. Biraz sonra tekrar dene." };
     await recordEvent("simulator_started", input.profileId);
   } else {
-    const requested = input.itemIds ?? [];
+    const requested = practiceIdsWithinCap(input.itemIds ?? [], new Set(pool.map((item) => item.id)));
     if (!hasProgram(access.tier)) {
       await recordEvent("paywall_viewed", input.profileId, { reason: "practice" });
       return { paywall: true, error: "Günlük program Sprint ve Kamp’ta açılır." };
     }
     const allowance = requested.length || 8;
-    const allowed = new Set(pool.map((item) => item.id));
-    const fromPlan = requested.filter((id) => allowed.has(id)).slice(0, allowance);
+    const fromPlan = requested;
     picked =
       fromPlan.length > 0
         ? fromPlan.map((id) => pool.find((item) => item.id === id)).filter((item): item is PoolItem => Boolean(item))
@@ -247,6 +263,7 @@ export async function saveAnswer(input: {
   profileId: string | null;
   guestId: string;
 }) {
+  if (!(await allowUse("answer"))) return { error: "Çok hızlı gidiyorsun. Bir dakika sonra devam et." };
   const session = await ownedSession(input.sessionId, input.profileId, input.guestId);
   if (!session || session.status !== "active") return { error: "Bu test bitti; artık cevap değiştiremezsin." };
   if (session.mode === "simulator" && session.endsAt && session.endsAt.getTime() < Date.now()) {

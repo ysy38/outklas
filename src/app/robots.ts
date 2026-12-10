@@ -3,6 +3,7 @@ import { siteUrl } from "@/brand";
 
 const privatePaths = [
   "/api/",
+  "/auth/",
   "/bugun",
   "/admin",
   "/oturum",
@@ -14,6 +15,10 @@ const privatePaths = [
   "/ilerleme",
   "/rapor",
   "/setler",
+  "/giris",
+  "/dogrula",
+  "/sifremi-unuttum",
+  "/sifre-sifirla",
 ];
 
 /** Allow general crawlers + major AI/GEO bots; keep study/account/API routes private. */
