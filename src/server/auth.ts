@@ -20,9 +20,13 @@ import { decodeSession, encodeSession } from "./session-cookie";
 
 export { normalizeEmail };
 
-const sessionCookie = "tomo_session";
-const guestCookie = "tomo_guest";
-const hintCookie = "tomo_in";
+const sessionCookie = "outklas_session";
+const guestCookie = "outklas_guest";
+const hintCookie = "outklas_in";
+/** Pre-rename names. Read until browsers drop them; never write again. */
+const legacySessionCookie = "tomo_session";
+const legacyGuestCookie = "tomo_guest";
+const legacyHintCookie = "tomo_in";
 const month = 60 * 60 * 24 * 30;
 
 function cookieBase(maxAge: number, httpOnly: boolean) {
@@ -33,6 +37,11 @@ function cookieBase(maxAge: number, httpOnly: boolean) {
     maxAge,
     secure: process.env.NODE_ENV === "production",
   };
+}
+
+function clearLegacy(jar: Awaited<ReturnType<typeof cookies>>, name: string) {
+  if (!jar.get(name)) return;
+  jar.set(name, "", { ...cookieBase(0, true), maxAge: 0 });
 }
 
 function hasSupabaseSession(jar: { getAll(): { name: string }[] }) {
@@ -72,13 +81,18 @@ async function supabaseUser(jar: { getAll(): { name: string; value: string }[] }
 
 export async function markSignedIn() {
   const jar = await cookies();
-  if (jar.get(hintCookie)?.value === "1") return;
+  if (jar.get(hintCookie)?.value === "1") {
+    clearLegacy(jar, legacyHintCookie);
+    return;
+  }
   jar.set(hintCookie, "1", cookieBase(month, false));
+  clearLegacy(jar, legacyHintCookie);
 }
 
 async function setSession(id: string, version: number) {
   const jar = await cookies();
   jar.set(sessionCookie, encodeSession(id, version), cookieBase(month, true));
+  clearLegacy(jar, legacySessionCookie);
   await markSignedIn();
 }
 
@@ -115,7 +129,13 @@ function devAuthLink(url?: string) {
 
 export async function readGuestId(): Promise<string | null> {
   const jar = await cookies();
-  return jar.get(guestCookie)?.value ?? null;
+  const current = jar.get(guestCookie)?.value;
+  if (current) return current;
+  const legacy = jar.get(legacyGuestCookie)?.value;
+  if (!legacy) return null;
+  jar.set(guestCookie, legacy, cookieBase(month, true));
+  clearLegacy(jar, legacyGuestCookie);
+  return legacy;
 }
 
 export async function getGuestId(): Promise<string> {
@@ -124,6 +144,7 @@ export async function getGuestId(): Promise<string> {
   const id = randomUUID();
   const jar = await cookies();
   jar.set(guestCookie, id, cookieBase(month, true));
+  clearLegacy(jar, legacyGuestCookie);
   return id;
 }
 
@@ -131,12 +152,17 @@ export async function currentProfile() {
   const jar = await cookies();
   const remote = await supabaseUser(jar);
   if (!remote) {
-    const parsed = decodeSession(jar.get(sessionCookie)?.value);
+    const raw = jar.get(sessionCookie)?.value ?? jar.get(legacySessionCookie)?.value;
+    const parsed = decodeSession(raw);
     if (!parsed) return null;
     const db = await getDb();
     const rows = await db.select().from(profiles).where(eq(profiles.id, parsed.id)).limit(1);
     const profile = rows[0];
     if (!profile || Number(profile.sessionVersion) !== parsed.version) return null;
+    if (!jar.get(sessionCookie)?.value) {
+      jar.set(sessionCookie, encodeSession(parsed.id, parsed.version), cookieBase(month, true));
+      clearLegacy(jar, legacySessionCookie);
+    }
     return profile;
   }
   const db = await getDb();
@@ -230,6 +256,9 @@ export async function logoutAccount() {
   }
   jar.delete(sessionCookie);
   jar.delete(hintCookie);
+  clearLegacy(jar, legacySessionCookie);
+  clearLegacy(jar, legacyHintCookie);
+  clearLegacy(jar, legacyGuestCookie);
 }
 
 export async function requestPasswordReset(email: string) {

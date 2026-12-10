@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 export function AccountLink({ className }: { className?: string }) {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    setSignedIn(document.cookie.split("; ").some((part) => part.startsWith("tomo_in=1")));
+    setSignedIn(document.cookie.split("; ").some((part) => part.startsWith("outklas_in=1") || part.startsWith("tomo_in=1")));
   }, []);
   return (
     <Link href={signedIn ? "/bugun" : "/giris"} className={className}>

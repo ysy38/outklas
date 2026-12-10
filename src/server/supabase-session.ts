@@ -83,10 +83,16 @@ function hardened(options: { httpOnly?: boolean; sameSite?: "lax" | "strict" | "
 export async function refreshSupabaseSession(request: NextRequest) {
   if (!supabaseUrl() || !supabaseKey()) return NextResponse.next();
   const expiry = expiryFromRequest(request);
+  const hintOpts = { httpOnly: false, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/" };
+  const dropLegacyHint = (response: NextResponse) => {
+    response.cookies.set("tomo_in", "", { ...hintOpts, maxAge: 0 });
+  };
+
   if (!shouldRefreshSupabase(expiry)) {
     if (expiry && expiry > 0) {
       const response = NextResponse.next();
-      response.cookies.set("tomo_in", "1", { httpOnly: false, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 30 });
+      response.cookies.set("outklas_in", "1", { ...hintOpts, maxAge: 60 * 60 * 24 * 30 });
+      dropLegacyHint(response);
       return response;
     }
     return NextResponse.next();
@@ -106,8 +112,8 @@ export async function refreshSupabaseSession(request: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
-  const hint = { httpOnly: false, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/" };
-  if (data.user) response.cookies.set("tomo_in", "1", { ...hint, maxAge: 60 * 60 * 24 * 30 });
-  else response.cookies.set("tomo_in", "", { ...hint, maxAge: 0 });
+  if (data.user) response.cookies.set("outklas_in", "1", { ...hintOpts, maxAge: 60 * 60 * 24 * 30 });
+  else response.cookies.set("outklas_in", "", { ...hintOpts, maxAge: 0 });
+  dropLegacyHint(response);
   return response;
 }
