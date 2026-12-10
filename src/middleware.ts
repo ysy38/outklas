@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { siteUrl } from "@/brand";
+import { refreshSupabaseSession } from "@/server/supabase-session";
 
 /**
  * Legacy junk from a previous site on this domain (promo sitemaps, coupon
@@ -17,8 +18,8 @@ function isLegacyJunk(pathname: string): boolean {
 
 const trackingParam = /^(utm_|gclid|fbclid|yclid|mc_|_ga)/i;
 
-const noindexExact = new Set(["/giris"]);
-const noindexPrefix = ["/bugun", "/kelime", "/baglac", "/setler", "/hatalar", "/ilerleme", "/rapor", "/profil", "/odeme", "/admin", "/oturum", "/dashboard", "/api/"];
+const noindexExact = new Set(["/giris", "/dogrula", "/sifremi-unuttum", "/sifre-sifirla"]);
+const noindexPrefix = ["/bugun", "/kelime", "/baglac", "/setler", "/hatalar", "/ilerleme", "/rapor", "/profil", "/odeme", "/admin", "/oturum", "/dashboard", "/auth", "/api/"];
 
 function shouldNoindex(pathname: string) {
   if (noindexExact.has(pathname)) return true;
@@ -30,7 +31,7 @@ function cleanPath(pathname: string) {
   return pathname;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
   if (isLegacyJunk(pathname)) {
@@ -63,7 +64,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(nextUrl, 308);
   }
 
-  const response = NextResponse.next();
+  const response = await refreshSupabaseSession(request);
   const canonical = `${siteUrl}${cleanPath(pathname) || "/"}`;
   if (!pathname.includes(".") && !pathname.startsWith("/api/")) {
     response.headers.set("Link", `<${canonical}>; rel="canonical"`);
