@@ -12,8 +12,8 @@ export function migrationFiles() {
     .map((name) => ({ name, sql: readFileSync(path.join(dir, name), "utf8") }));
 }
 
-/** Stand-ins for Supabase's roles and auth.uid() so policy migrations also run on PGlite. */
-const supabaseShim = `
+/** Stand-ins for Supabase's roles and auth.uid() so policy migrations also run outside hosted Supabase. */
+export const supabaseRoleShim = `
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS app_migrations (name text PRIMARY KEY, applied_at tim
 
 export async function migratePglite(client: PGlite): Promise<string[]> {
   await client.exec(initSql);
-  await client.exec(supabaseShim);
+  await client.exec(supabaseRoleShim);
   const done = new Set((await client.query<{ name: string }>("select name from app_migrations")).rows.map((row) => row.name));
   const applied: string[] = [];
   for (const file of migrationFiles()) {

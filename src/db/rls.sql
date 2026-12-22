@@ -66,3 +66,26 @@ CREATE POLICY subscriptions_own ON subscriptions
   USING (profile_id = (SELECT auth.uid()));
 
 -- events: no policy. question_answered payloads carry correctness for unsubmitted tests.
+
+-- WordLab tables (see supabase/migrations/20261209100000_wordlab.sql):
+-- wl_senses, wl_exercises, wl_lexemes, wl_generation_runs: RLS enabled, no client SELECT policy (server-only).
+-- wl_sessions, wl_attempts, wl_user_mastery: RLS enabled, SELECT own rows only.
+ALTER TABLE wl_lexemes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wl_senses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wl_exercises ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wl_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wl_attempts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wl_user_mastery ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wl_generation_runs ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY wl_sessions_own ON wl_sessions
+  FOR SELECT TO authenticated
+  USING (profile_id = (SELECT auth.uid()));
+
+CREATE POLICY wl_attempts_own ON wl_attempts
+  FOR SELECT TO authenticated
+  USING (profile_id = (SELECT auth.uid()));
+
+CREATE POLICY wl_user_mastery_own ON wl_user_mastery
+  FOR SELECT TO authenticated
+  USING (profile_id = (SELECT auth.uid()));

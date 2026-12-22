@@ -1,0 +1,98 @@
+export const WORDLAB_POS_TR: Readonly<Record<string, string>> = {
+  verb: "fiil",
+  noun: "isim",
+  adjective: "sıfat",
+  adverb: "zarf",
+  mwe: "ifade / öbek fiil",
+};
+
+const EXACT_DOMAIN_TR: Readonly<Record<string, string>> = {
+  academic: "Akademik",
+  agriculture: "Tarım",
+  agronomy: "Tarım Bilimi",
+  archaeology: "Arkeoloji",
+  architecture: "Mimarlık",
+  astronomy: "Astronomi",
+  astrophysics: "Astrofizik",
+  aviation: "Havacılık",
+  biology: "Biyoloji",
+  biostatistics: "Biyoistatistik",
+  biotechnology: "Biyoteknoloji",
+  business: "İşletme",
+  chemistry: "Kimya",
+  climate: "İklim Bilimi",
+  climatology: "İklim Bilimi",
+  computing: "Bilgisayar Bilimi",
+  conservation: "Doğa Koruma",
+  criminology: "Kriminoloji",
+  cybersecurity: "Siber Güvenlik",
+  demographics: "Demografi",
+  demography: "Demografi",
+  diplomacy: "Diplomasi",
+  ecology: "Ekoloji",
+  economics: "Ekonomi",
+  education: "Eğitim",
+  energy: "Enerji",
+  engineering: "Mühendislik",
+  environment: "Çevre",
+  epidemiology: "Epidemiyoloji",
+  ethics: "Etik",
+  finance: "Finans",
+  forensics: "Adli Bilimler",
+  forestry: "Ormancılık",
+  genetics: "Genetik",
+  geography: "Coğrafya",
+  geology: "Jeoloji",
+  geomorphology: "Jeomorfoloji",
+  glaciology: "Buzul Bilimi",
+  governance: "Yönetişim",
+  health: "Sağlık",
+  healthcare: "Sağlık Hizmetleri",
+  hematology: "Hematoloji",
+  history: "Tarih",
+  immunology: "İmmünoloji",
+  infrastructure: "Altyapı",
+  law: "Hukuk",
+  linguistics: "Dilbilim",
+  logistics: "Lojistik",
+  manufacturing: "Üretim",
+  media: "Medya",
+  medicine: "Tıp",
+  meteorology: "Meteoroloji",
+  microbiology: "Mikrobiyoloji",
+  neuroscience: "Nörobilim",
+  nutrition: "Beslenme",
+  oceanography: "Oşinografi",
+  pharmacology: "Farmakoloji",
+  philosophy: "Felsefe",
+  physics: "Fizik",
+  policy: "Kamu Politikası",
+  politics: "Siyaset",
+  psychology: "Psikoloji",
+  sociology: "Sosyoloji",
+  statistics: "İstatistik",
+  technology: "Teknoloji",
+  telecommunications: "Telekomünikasyon",
+  transportation: "Ulaşım",
+};
+
+const DOMAIN_STEM_RULES: readonly [RegExp, string][] = [
+  [/medicine|clinical|health|cardio|neuro|epidemiol|hematol|anesthes|pediatr|geriatr|oncol|immunol|pharmacol|biomed|biostat|physiol|pathol|psychiatr|surgery|nursing|dental|nutrition|medical|hospital|disease|vaccine|toxicol/, "Tıp ve Sağlık"],
+  [/ecolog|environment|climat|conserv|forest|glaciol|marine|ocean|biodivers|air_quality|freshwater|alpine|coastal|hydrolog|water|wildfire|soil|pollution|sustainab/, "Çevre ve Ekoloji"],
+  [/econom|financ|bank|market|pricing|trade|fiscal|monetary|tax|commerce|business|corporate|budget|accounting|audit|labor|labour|industry|retail|supply|logistics|insurance/, "Ekonomi ve Finans"],
+  [/law|legal|constitut|contract|regulat|treat|court|forensic|criminol|privacy|patent|compliance|judicial|antitrust|maritime/, "Hukuk ve Düzenleme"],
+  [/engineer|infrastruct|aerospace|energy|grid|manufactur|material|transport|aviation|telecom|cyber|comput|tech|robot|software|digital|architect|rail|bridge|tunnel|semiconductor|battery|telecom|space|satellite/, "Mühendislik ve Teknoloji"],
+  [/psycholog|cognit|educat|linguist|philosoph|ethic|bioethic|pedagog|school|university|curriculum/, "Psikoloji, Eğitim ve Dil"],
+  [/histor|archaeol|diplom|politic|civic|policy|govern|conflict|sociol|demograph|urban|geograph|media|journalis|anthropol|public|municipal|international|migration|housing|welfare|heritage|museum/, "Sosyal Bilimler ve Politika"],
+  [/biolog|genet|zoolog|botan|microbiolog|chem|physic|astronom|astrophys|astrobiolog|geolog|geomorph|meteorolog|agronom|agricult|statist|math|chronobiolog|earth|seismolog|volcan|paleontol|entomolog|ornitholog/, "Fen ve Doğa Bilimleri"],
+];
+
+export function formatWordLabDomainTr(domain: string | null | undefined): string {
+  if (!domain) return "Akademik";
+  const key = domain.trim().toLowerCase().replace(/[\s-]+/g, "_");
+  if (EXACT_DOMAIN_TR[key]) return EXACT_DOMAIN_TR[key];
+  for (const [pattern, label] of DOMAIN_STEM_RULES) {
+    if (pattern.test(key)) return label;
+  }
+  return "Akademik";
+}

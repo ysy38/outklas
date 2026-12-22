@@ -12,6 +12,7 @@ import { daysUntilExam } from "@/modules/learning/plan";
 import { freeFindings } from "@/modules/report/report";
 import { hasProgram, type Tier } from "@/modules/billing/entitlement";
 import { PendingButton } from "@/components/pending-button";
+import { isWordLabEnabled } from "@/modules/wordlab/config";
 import { saveOnboardingAction, startTodayAction } from "@/server/actions";
 
 type DayScore = DrillOverview["word"];
@@ -163,7 +164,13 @@ export default async function TodayPage() {
       ) : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <DrillCard href="/kelime" title="Kelime" noun="kelime" score={overview.word} tier={access.tier} />
+        <DrillCard
+          href="/kelime"
+          title={isWordLabEnabled() ? "WordLab · Kelime" : "Kelime"}
+          noun="kelime"
+          score={overview.word}
+          tier={access.tier}
+        />
         <DrillCard href="/baglac" title="Bağlaç" noun="bağlaç" score={overview.connector} tier={access.tier} />
       </div>
       {weak ? (

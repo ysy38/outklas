@@ -1,0 +1,906 @@
+{
+  "generatedAt": "2026-12-17T08:23:17.782Z",
+  "count": 100,
+  "packs": [
+    {
+      "senseId": "wl-facilitate-v-enable",
+      "lemma": "facilitate",
+      "pos": "verb",
+      "senseKey": "make_easier",
+      "contentVersion": "1.0.2",
+      "contentHash": "6c2cd2ddf39658a35faa40086ddf296cdb7b3d239e9fc2063f9a6ebc61117973",
+      "file": "wl-facilitate-v-enable.json"
+    },
+    {
+      "senseId": "wl-trigger-v-initiate",
+      "lemma": "trigger",
+      "pos": "verb",
+      "senseKey": "cause_suddenly",
+      "contentVersion": "1.0.2",
+      "contentHash": "3a87ee966aaf2086c53fe4c972c88900a9ebcda89b64deb651934267ec6b905a",
+      "file": "wl-trigger-v-initiate.json"
+    },
+    {
+      "senseId": "wl-precipitate-v-trigger",
+      "lemma": "precipitate",
+      "pos": "verb",
+      "senseKey": "cause_suddenly",
+      "contentVersion": "1.0.0",
+      "contentHash": "b0f3383a202ac8b943f2ddc23c9b1c8b2957d885293368d5d247334703db277a",
+      "file": "wl-precipitate-v-trigger.json"
+    },
+    {
+      "senseId": "wl-induce-v-bring",
+      "lemma": "induce",
+      "pos": "verb",
+      "senseKey": "bring_about_state",
+      "contentVersion": "1.0.1",
+      "contentHash": "329ae0e5c22dcd7ccfb29f64932c3cf98cdb2732ca5f9c1b55fececdf07d214e",
+      "file": "wl-induce-v-bring.json"
+    },
+    {
+      "senseId": "wl-disrupt-v-interrupt",
+      "lemma": "disrupt",
+      "pos": "verb",
+      "senseKey": "interrupt_process",
+      "contentVersion": "1.0.0",
+      "contentHash": "9f260d331ab2994e030e9445f17e524decd22eacd712e241786b92a5e585cba5",
+      "file": "wl-disrupt-v-interrupt.json"
+    },
+    {
+      "senseId": "wl-deteriorate-v-worsen",
+      "lemma": "deteriorate",
+      "pos": "verb",
+      "senseKey": "become_worse",
+      "contentVersion": "1.0.1",
+      "contentHash": "e015ab409d574ea0aaf050dfc2bf6b3146a3b71707112bdc185ca04df21f03ac",
+      "file": "wl-deteriorate-v-worsen.json"
+    },
+    {
+      "senseId": "wl-diminish-v-reduce",
+      "lemma": "diminish",
+      "pos": "verb",
+      "senseKey": "reduce_gradually",
+      "contentVersion": "1.0.0",
+      "contentHash": "9b5b384340ce262d9236716a3c8e5f706ec9c4a4f2aa4b3bd184c3ea35da708e",
+      "file": "wl-diminish-v-reduce.json"
+    },
+    {
+      "senseId": "wl-proliferate-v-multiply",
+      "lemma": "proliferate",
+      "pos": "verb",
+      "senseKey": "increase_rapidly",
+      "contentVersion": "1.0.0",
+      "contentHash": "d43873e94b34e6e3929e37ff7807046833ecfa23dd565c68ac3eda879e3e89b1",
+      "file": "wl-proliferate-v-multiply.json"
+    },
+    {
+      "senseId": "wl-enhance-v-improve",
+      "lemma": "enhance",
+      "pos": "verb",
+      "senseKey": "improve_quality",
+      "contentVersion": "1.0.0",
+      "contentHash": "b22cd9888c39e4ddfe01e829c0a0b6ade95124b36f3c55b0bfd870a27b9e53da",
+      "file": "wl-enhance-v-improve.json"
+    },
+    {
+      "senseId": "wl-foster-v-encourage",
+      "lemma": "foster",
+      "pos": "verb",
+      "senseKey": "encourage_development",
+      "contentVersion": "1.0.0",
+      "contentHash": "9da99b9822e03a16f8168a092ff241b7105cbfd6de53b623299179fc0e89eb6a",
+      "file": "wl-foster-v-encourage.json"
+    },
+    {
+      "senseId": "wl-mitigate-v-reduce",
+      "lemma": "mitigate",
+      "pos": "verb",
+      "senseKey": "reduce_severity",
+      "contentVersion": "1.0.1",
+      "contentHash": "c14f4e1eb729000f3293e4668ab251b1b29ce2edf08f6fb44703d17739fcde1d",
+      "file": "wl-mitigate-v-reduce.json"
+    },
+    {
+      "senseId": "wl-exacerbate-v-worsen",
+      "lemma": "exacerbate",
+      "pos": "verb",
+      "senseKey": "make_worse",
+      "contentVersion": "1.0.1",
+      "contentHash": "29bb6e4be7b35082ebb771af758ca7241f60fed7c5013148200bc40f7bafe82d",
+      "file": "wl-exacerbate-v-worsen.json"
+    },
+    {
+      "senseId": "wl-alleviate-v-ease",
+      "lemma": "alleviate",
+      "pos": "verb",
+      "senseKey": "ease_suffering",
+      "contentVersion": "1.0.0",
+      "contentHash": "e41f7f4142fa04988373c0b1965498037a0a16835f99169f02d280ec634668ff",
+      "file": "wl-alleviate-v-ease.json"
+    },
+    {
+      "senseId": "wl-ameliorate-v-improve",
+      "lemma": "ameliorate",
+      "pos": "verb",
+      "senseKey": "improve_bad_condition",
+      "contentVersion": "1.0.0",
+      "contentHash": "7b2834507580f4da790127115e17e8eead7982d4b1874a8284302c5ee985c2cb",
+      "file": "wl-ameliorate-v-improve.json"
+    },
+    {
+      "senseId": "wl-remedy-v-correct",
+      "lemma": "remedy",
+      "pos": "verb",
+      "senseKey": "set_right",
+      "contentVersion": "1.0.0",
+      "contentHash": "282f8dfbbd25834de5d1b416a4ee4ad3f35d5b2a3e177ea27d698a55ef1ecb92",
+      "file": "wl-remedy-v-correct.json"
+    },
+    {
+      "senseId": "wl-undermine-v-weaken",
+      "lemma": "undermine",
+      "pos": "verb",
+      "senseKey": "gradually_weaken",
+      "contentVersion": "1.0.2",
+      "contentHash": "d3eae72ce26759d1b1ed9c76612dafab54efba2745b8fd9c71cdbc3744187b8b",
+      "file": "wl-undermine-v-weaken.json"
+    },
+    {
+      "senseId": "wl-erode-v-wear",
+      "lemma": "erode",
+      "pos": "verb",
+      "senseKey": "gradually_wear_away",
+      "contentVersion": "1.0.0",
+      "contentHash": "7a75f6dfe12c9599399980273a1613956fc151e191dd591e57654f25e2f068e1",
+      "file": "wl-erode-v-wear.json"
+    },
+    {
+      "senseId": "wl-jeopardize-v-endanger",
+      "lemma": "jeopardize",
+      "pos": "verb",
+      "senseKey": "put_at_risk",
+      "contentVersion": "1.0.0",
+      "contentHash": "b0eee793954dc43427c7c631d6c56663539a1374e7aa0f482c799cfafd09c321",
+      "file": "wl-jeopardize-v-endanger.json"
+    },
+    {
+      "senseId": "wl-impede-v-hinder",
+      "lemma": "impede",
+      "pos": "verb",
+      "senseKey": "hinder_progress",
+      "contentVersion": "1.0.0",
+      "contentHash": "af4f509c5d89c11553ccf6c2fe3a96258dd0bcb06f5385b684cb49802d7b0e25",
+      "file": "wl-impede-v-hinder.json"
+    },
+    {
+      "senseId": "wl-bolster-v-strengthen",
+      "lemma": "bolster",
+      "pos": "verb",
+      "senseKey": "strengthen_argument",
+      "contentVersion": "1.0.1",
+      "contentHash": "b05035f8e58980bde012fe8d23f09f6c78fac40d960a05e4b2c8a4040f0ff90f",
+      "file": "wl-bolster-v-strengthen.json"
+    },
+    {
+      "senseId": "wl-scrutinize-v-examine",
+      "lemma": "scrutinize",
+      "pos": "verb",
+      "senseKey": "examine_closely",
+      "contentVersion": "1.0.2",
+      "contentHash": "6d363c194e3911edffbffa465233cabde6c9af90ba5627aa889e69e41f40ec7a",
+      "file": "wl-scrutinize-v-examine.json"
+    },
+    {
+      "senseId": "wl-corroborate-v-confirm",
+      "lemma": "corroborate",
+      "pos": "verb",
+      "senseKey": "confirm_with_evidence",
+      "contentVersion": "1.0.1",
+      "contentHash": "c1edeea8bd60acd055ad54a1d6db8eefc6a1791bce21573fe17cef48f92b8190",
+      "file": "wl-corroborate-v-confirm.json"
+    },
+    {
+      "senseId": "wl-validate-v-confirm",
+      "lemma": "validate",
+      "pos": "verb",
+      "senseKey": "confirm_accuracy",
+      "contentVersion": "1.0.0",
+      "contentHash": "bf98b6aaeaee9558f34090be561a6a2acb9e57178778a541658b345093761e37",
+      "file": "wl-validate-v-confirm.json"
+    },
+    {
+      "senseId": "wl-refute-v-disprove",
+      "lemma": "refute",
+      "pos": "verb",
+      "senseKey": "disprove_claim",
+      "contentVersion": "1.0.2",
+      "contentHash": "5f8f8f06caca1fc44a9b2ae0e3be881bf79384f3f498f9057d50950e8ddb1e79",
+      "file": "wl-refute-v-disprove.json"
+    },
+    {
+      "senseId": "wl-reinforce-v-strengthen",
+      "lemma": "reinforce",
+      "pos": "verb",
+      "senseKey": "strengthen_support",
+      "contentVersion": "1.0.1",
+      "contentHash": "e3cf969525ae9957c9de8511216f4469e6c1f2b2d01164612fc91e0881f7c03c",
+      "file": "wl-reinforce-v-strengthen.json"
+    },
+    {
+      "senseId": "wl-elicit-v-draw",
+      "lemma": "elicit",
+      "pos": "verb",
+      "senseKey": "draw_out_response",
+      "contentVersion": "1.0.0",
+      "contentHash": "f634dac2ded47f34952cf5ad01049704b7594b4ab9da654cb3fd743de81d5a5e",
+      "file": "wl-elicit-v-draw.json"
+    },
+    {
+      "senseId": "wl-concede-v-admit",
+      "lemma": "concede",
+      "pos": "verb",
+      "senseKey": "admit_reluctantly",
+      "contentVersion": "1.0.1",
+      "contentHash": "0659f43d15d245110d19415d278221e58ba04d1277fcf75c417e9ef1a6657025",
+      "file": "wl-concede-v-admit.json"
+    },
+    {
+      "senseId": "wl-contend-v-assert",
+      "lemma": "contend",
+      "pos": "verb",
+      "senseKey": "assert_in_argument",
+      "contentVersion": "1.0.2",
+      "contentHash": "043f881f2bbae347f17bfb480e21b8fcd2137a9e30db124ab289e6ca42c6f8d8",
+      "file": "wl-contend-v-assert.json"
+    },
+    {
+      "senseId": "wl-consensus-n-agreement",
+      "lemma": "consensus",
+      "pos": "noun",
+      "senseKey": "general_agreement",
+      "contentVersion": "1.0.0",
+      "contentHash": "d395ed1149181560ddb9b293a6e7c1666513ed957d377d15205a91dd3727512c",
+      "file": "wl-consensus-n-agreement.json"
+    },
+    {
+      "senseId": "wl-anomaly-n-deviation",
+      "lemma": "anomaly",
+      "pos": "noun",
+      "senseKey": "deviation_from_norm",
+      "contentVersion": "1.0.0",
+      "contentHash": "b95d0c2b7665dfa349c169ba23ecfaac77ceec6cedb875b7b31c3343089e3c7a",
+      "file": "wl-anomaly-n-deviation.json"
+    },
+    {
+      "senseId": "wl-curb-v-restrain",
+      "lemma": "curb",
+      "pos": "verb",
+      "senseKey": "restrain_control",
+      "contentVersion": "1.0.3",
+      "contentHash": "cd8df2e3051210e480c7286c834544d30c05b87e821730021234db0c3c8f53d2",
+      "file": "wl-curb-v-restrain.json"
+    },
+    {
+      "senseId": "wl-allocate-v-distribute",
+      "lemma": "allocate",
+      "pos": "verb",
+      "senseKey": "distribute_resources",
+      "contentVersion": "1.0.2",
+      "contentHash": "0fb5ae29d4e5ebdb2cae12b4e8ee144cd429e8988d994ced667c02f5c3947a63",
+      "file": "wl-allocate-v-distribute.json"
+    },
+    {
+      "senseId": "wl-inhibit-v-restrain",
+      "lemma": "inhibit",
+      "pos": "verb",
+      "senseKey": "restrain_biological",
+      "contentVersion": "1.0.1",
+      "contentHash": "632e3b8b65bdc335abc08c52ca05578acba98749ca2ce5fb2ed6df55559fcb11",
+      "file": "wl-inhibit-v-restrain.json"
+    },
+    {
+      "senseId": "wl-suppress-v-restrain",
+      "lemma": "suppress",
+      "pos": "verb",
+      "senseKey": "restrain_forcibly",
+      "contentVersion": "1.0.0",
+      "contentHash": "f0b8cb443bce757cbd09e53bfbc250d67f68e765b290d75cd23c5be619bfcd17",
+      "file": "wl-suppress-v-restrain.json"
+    },
+    {
+      "senseId": "wl-sustain-v-maintain",
+      "lemma": "sustain",
+      "pos": "verb",
+      "senseKey": "maintain_over_time",
+      "contentVersion": "1.0.0",
+      "contentHash": "f6ad7904aee61c2e7fe7e2a3a436fc486e8dec60ed958b9110dd0f75eac9d17a",
+      "file": "wl-sustain-v-maintain.json"
+    },
+    {
+      "senseId": "wl-prevail-v-persist",
+      "lemma": "prevail",
+      "pos": "verb",
+      "senseKey": "prove_more_powerful",
+      "contentVersion": "1.0.0",
+      "contentHash": "4666f0f68c30730bd072f61ed4d18c85fac76dd75f42b5759d6e4740be876139",
+      "file": "wl-prevail-v-persist.json"
+    },
+    {
+      "senseId": "wl-abolish-v-end",
+      "lemma": "abolish",
+      "pos": "verb",
+      "senseKey": "formally_end",
+      "contentVersion": "1.0.0",
+      "contentHash": "dd7238022fb339db699752f4ecd4ef465582e99cbfcf730f83ef3e99f16a14b6",
+      "file": "wl-abolish-v-end.json"
+    },
+    {
+      "senseId": "wl-intervention-n-action",
+      "lemma": "intervention",
+      "pos": "noun",
+      "senseKey": "deliberate_action",
+      "contentVersion": "1.0.2",
+      "contentHash": "d8edfd362244054194cfc0e5eb9c4ae7dc7fad530e3091e01b418802184f89aa",
+      "file": "wl-intervention-n-action.json"
+    },
+    {
+      "senseId": "wl-incentive-n-motivation",
+      "lemma": "incentive",
+      "pos": "noun",
+      "senseKey": "motivating_factor",
+      "contentVersion": "1.0.0",
+      "contentHash": "23273d412e5e7309be8b347b58730af76288c7ac38c0bc3ba3679ef8c29e6273",
+      "file": "wl-incentive-n-motivation.json"
+    },
+    {
+      "senseId": "wl-precedent-n-example",
+      "lemma": "precedent",
+      "pos": "noun",
+      "senseKey": "earlier_standard",
+      "contentVersion": "1.0.0",
+      "contentHash": "636678238f26d0abf943ddf2558f06554b7cd702ea7664af1a7a528591d62349",
+      "file": "wl-precedent-n-example.json"
+    },
+    {
+      "senseId": "wl-prevalence-n-widespread",
+      "lemma": "prevalence",
+      "pos": "noun",
+      "senseKey": "rate_of_occurrence",
+      "contentVersion": "1.0.3",
+      "contentHash": "5c11ed2ec29ff6d472e5e064ee8a3766354d49e5ab453d8498e4279a560d920f",
+      "file": "wl-prevalence-n-widespread.json"
+    },
+    {
+      "senseId": "wl-abundance-n-plenty",
+      "lemma": "abundance",
+      "pos": "noun",
+      "senseKey": "large_quantity",
+      "contentVersion": "1.0.2",
+      "contentHash": "904a81e3e9739aaaf466fd1e5f65cd9209d0e824f410dcb916e67917f9a498d5",
+      "file": "wl-abundance-n-plenty.json"
+    },
+    {
+      "senseId": "wl-scarcity-n-shortage",
+      "lemma": "scarcity",
+      "pos": "noun",
+      "senseKey": "insufficient_supply",
+      "contentVersion": "1.0.0",
+      "contentHash": "55be05875440cbbca0a9c6a44e2b0c158d0da5214aa4977b9cc3a281ef0b4b3b",
+      "file": "wl-scarcity-n-shortage.json"
+    },
+    {
+      "senseId": "wl-deficiency-n-lack",
+      "lemma": "deficiency",
+      "pos": "noun",
+      "senseKey": "insufficient_amount",
+      "contentVersion": "1.0.2",
+      "contentHash": "44497f0a9215bc676f03ab8962f56d9a308b05ec24d3f6a5e9b735beabfaa367",
+      "file": "wl-deficiency-n-lack.json"
+    },
+    {
+      "senseId": "wl-surplus-n-excess",
+      "lemma": "surplus",
+      "pos": "noun",
+      "senseKey": "excess_amount",
+      "contentVersion": "1.0.2",
+      "contentHash": "6867d65f8464fabf18a0098524244952fadfea566bb0022c08cd3112f9371e6e",
+      "file": "wl-surplus-n-excess.json"
+    },
+    {
+      "senseId": "wl-threshold-n-limit",
+      "lemma": "threshold",
+      "pos": "noun",
+      "senseKey": "critical_point",
+      "contentVersion": "1.0.1",
+      "contentHash": "0850037dcd56391696387974c08055219c3f0aea6d4496946694aa7b206b07a5",
+      "file": "wl-threshold-n-limit.json"
+    },
+    {
+      "senseId": "wl-fluctuation-n-variation",
+      "lemma": "fluctuation",
+      "pos": "noun",
+      "senseKey": "irregular_variation",
+      "contentVersion": "1.0.1",
+      "contentHash": "743fe3eb68aaf5b9dbdd8e9dea538f4715ab7b9f75fa51dabefcddec6d527922",
+      "file": "wl-fluctuation-n-variation.json"
+    },
+    {
+      "senseId": "wl-magnitude-n-scale",
+      "lemma": "magnitude",
+      "pos": "noun",
+      "senseKey": "great_size_scale",
+      "contentVersion": "1.0.0",
+      "contentHash": "4121d15526abf06afa79a875f22747f0aae91a743bcb39ff2eef2785418b2cf2",
+      "file": "wl-magnitude-n-scale.json"
+    },
+    {
+      "senseId": "wl-proximity-n-nearness",
+      "lemma": "proximity",
+      "pos": "noun",
+      "senseKey": "nearness_in_space",
+      "contentVersion": "1.0.0",
+      "contentHash": "4a3aebf2560f684988c5d148f83fe64aaf96eec2b24e820a194e0c17fedb449d",
+      "file": "wl-proximity-n-nearness.json"
+    },
+    {
+      "senseId": "wl-deterioration-n-decline",
+      "lemma": "deterioration",
+      "pos": "noun",
+      "senseKey": "gradual_decline",
+      "contentVersion": "1.0.0",
+      "contentHash": "a3e77c2b214cb5a5c858cfbe32b5ba3fa91d4825622159226863ff169ab5ba37",
+      "file": "wl-deterioration-n-decline.json"
+    },
+    {
+      "senseId": "wl-discrepancy-n-mismatch",
+      "lemma": "discrepancy",
+      "pos": "noun",
+      "senseKey": "unexpected_difference",
+      "contentVersion": "1.0.1",
+      "contentHash": "72c77715b452cc0381d963a32f61c327b565647d797b8482b824f32f87371127",
+      "file": "wl-discrepancy-n-mismatch.json"
+    },
+    {
+      "senseId": "wl-disparity-n-inequality",
+      "lemma": "disparity",
+      "pos": "noun",
+      "senseKey": "marked_difference",
+      "contentVersion": "1.0.0",
+      "contentHash": "7ac2ba3d3d0792ef046d89d9065a9d4d3fcb434cff8deebbf169e5de740871be",
+      "file": "wl-disparity-n-inequality.json"
+    },
+    {
+      "senseId": "wl-controversy-n-dispute",
+      "lemma": "controversy",
+      "pos": "noun",
+      "senseKey": "public_disagreement",
+      "contentVersion": "1.0.2",
+      "contentHash": "0f2bb2dcbabbb471fb203446a3112417792f921f6fe45f64450475dc93adbaba",
+      "file": "wl-controversy-n-dispute.json"
+    },
+    {
+      "senseId": "wl-ambiguity-n-uncertainty",
+      "lemma": "ambiguity",
+      "pos": "noun",
+      "senseKey": "multiple_meanings",
+      "contentVersion": "1.0.0",
+      "contentHash": "d52ea6dec0b28bbfdf67077bf87f0d59b4305df2151bcaa7336cdbecae0a4b8e",
+      "file": "wl-ambiguity-n-uncertainty.json"
+    },
+    {
+      "senseId": "wl-repercussion-n-consequence",
+      "lemma": "repercussion",
+      "pos": "noun",
+      "senseKey": "unintended_consequence",
+      "contentVersion": "1.0.0",
+      "contentHash": "70070c9e2ad1e9d9d07f04b75fe7cd6a9eda79f98c1b73b51b13c88c0747f308",
+      "file": "wl-repercussion-n-consequence.json"
+    },
+    {
+      "senseId": "wl-constraint-n-limit",
+      "lemma": "constraint",
+      "pos": "noun",
+      "senseKey": "limiting_factor",
+      "contentVersion": "1.0.0",
+      "contentHash": "3bb6bd03ad285be4df2791a4cd234e0c483519fd4717bccf879e74147673c380",
+      "file": "wl-constraint-n-limit.json"
+    },
+    {
+      "senseId": "wl-obstacle-n-barrier",
+      "lemma": "obstacle",
+      "pos": "noun",
+      "senseKey": "blocking_barrier",
+      "contentVersion": "1.0.0",
+      "contentHash": "ed8ba9041ddaf21ccacb24df9b6d20cbf85f1b860cc59276b0c2ecfdc30d9414",
+      "file": "wl-obstacle-n-barrier.json"
+    },
+    {
+      "senseId": "wl-prerequisite-n-requirement",
+      "lemma": "prerequisite",
+      "pos": "noun",
+      "senseKey": "prior_requirement",
+      "contentVersion": "1.0.0",
+      "contentHash": "9d8a55a33e961ad6b06658e254f5e6abfd56db91f4fae0c8b30d7d60384c90df",
+      "file": "wl-prerequisite-n-requirement.json"
+    },
+    {
+      "senseId": "wl-vulnerability-n-exposure",
+      "lemma": "vulnerability",
+      "pos": "noun",
+      "senseKey": "exposure_to_harm",
+      "contentVersion": "1.0.0",
+      "contentHash": "dfaf535af8cb5b2ccbd61ee0f68c5c1b6b4aa5ee5848c92b53a475873cfdc251",
+      "file": "wl-vulnerability-n-exposure.json"
+    },
+    {
+      "senseId": "wl-resilience-n-recovery",
+      "lemma": "resilience",
+      "pos": "noun",
+      "senseKey": "capacity_to_recover",
+      "contentVersion": "1.0.0",
+      "contentHash": "656ab4309adf9674f2026d4c70fff83497efb206d3e119d7d18b8d1e421a6a35",
+      "file": "wl-resilience-n-recovery.json"
+    },
+    {
+      "senseId": "wl-ambiguous-adj-unclear",
+      "lemma": "ambiguous",
+      "pos": "adjective",
+      "senseKey": "open_to_interpretation",
+      "contentVersion": "1.0.2",
+      "contentHash": "eec0550f64736bef486f4ff387d2d29fb23e2af56c0287d9d93bd974f7b7d899",
+      "file": "wl-ambiguous-adj-unclear.json"
+    },
+    {
+      "senseId": "wl-conclusive-adj-decisive",
+      "lemma": "conclusive",
+      "pos": "adjective",
+      "senseKey": "settling_question",
+      "contentVersion": "1.0.1",
+      "contentHash": "7980cbb31247616f7b350e8ebecc34673f08dfb355e3c306f3a2b4b748b35c31",
+      "file": "wl-conclusive-adj-decisive.json"
+    },
+    {
+      "senseId": "wl-rigorous-adj-thorough",
+      "lemma": "rigorous",
+      "pos": "adjective",
+      "senseKey": "strict_and_thorough",
+      "contentVersion": "1.0.1",
+      "contentHash": "12b19e069bc445d1e600fc18561656704757848b6b4ed1bc8807411c7d1552d9",
+      "file": "wl-rigorous-adj-thorough.json"
+    },
+    {
+      "senseId": "wl-stringent-adj-strict",
+      "lemma": "stringent",
+      "pos": "adjective",
+      "senseKey": "strict_and_exacting",
+      "contentVersion": "1.0.1",
+      "contentHash": "3b13cf13a9bdd214337ad7a99fa26205aef4392f715ae67af02a99a050f809f6",
+      "file": "wl-stringent-adj-strict.json"
+    },
+    {
+      "senseId": "wl-coherent-adj-consistent",
+      "lemma": "coherent",
+      "pos": "adjective",
+      "senseKey": "logical_consistent",
+      "contentVersion": "1.0.1",
+      "contentHash": "3b2ba48194925a08fb76e03eb8f0fbb1534b7a7b9c53b1a2fb81a9b674d88eae",
+      "file": "wl-coherent-adj-consistent.json"
+    },
+    {
+      "senseId": "wl-comprehensive-adj-thorough",
+      "lemma": "comprehensive",
+      "pos": "adjective",
+      "senseKey": "thorough_complete",
+      "contentVersion": "1.0.0",
+      "contentHash": "90b1a7d8bd10a8b545fc0c99562dfffb3c49165fd2d5bea83978ccbeae48d74e",
+      "file": "wl-comprehensive-adj-thorough.json"
+    },
+    {
+      "senseId": "wl-arbitrary-adj-random",
+      "lemma": "arbitrary",
+      "pos": "adjective",
+      "senseKey": "based_on_whim",
+      "contentVersion": "1.0.0",
+      "contentHash": "ba2c5c781c395eaed5965e328fceec224912708e7716b04b33c347c669f7229b",
+      "file": "wl-arbitrary-adj-random.json"
+    },
+    {
+      "senseId": "wl-viable-adj-feasible",
+      "lemma": "viable",
+      "pos": "adjective",
+      "senseKey": "capable_of_working",
+      "contentVersion": "1.0.3",
+      "contentHash": "4a1df09be6cffb7731c6019c934f94397c875a3a569d6cc1a946528978d0b311",
+      "file": "wl-viable-adj-feasible.json"
+    },
+    {
+      "senseId": "wl-feasible-adj-practical",
+      "lemma": "feasible",
+      "pos": "adjective",
+      "senseKey": "possible_practical",
+      "contentVersion": "1.0.1",
+      "contentHash": "866b225206e539164c0c6fefd845eddc041a7a0d2486598e794c3c9e46057da2",
+      "file": "wl-feasible-adj-practical.json"
+    },
+    {
+      "senseId": "wl-compatible-adj-harmonious",
+      "lemma": "compatible",
+      "pos": "adjective",
+      "senseKey": "able_to_coexist",
+      "contentVersion": "1.0.0",
+      "contentHash": "5c0d31cf318a9f3d8824f47ede51b0f18d939b41943a721e174bf40087fc2e48",
+      "file": "wl-compatible-adj-harmonious.json"
+    },
+    {
+      "senseId": "wl-detrimental-adj-harmful",
+      "lemma": "detrimental",
+      "pos": "adjective",
+      "senseKey": "tending_to_harm",
+      "contentVersion": "1.0.1",
+      "contentHash": "666b7a06d16451521f1c7df349a0a4a63c0bcce5ecbad61235c0666913abd0a7",
+      "file": "wl-detrimental-adj-harmful.json"
+    },
+    {
+      "senseId": "wl-adverse-adj-unfavorable",
+      "lemma": "adverse",
+      "pos": "adjective",
+      "senseKey": "harmful_unfavorable",
+      "contentVersion": "1.0.0",
+      "contentHash": "5e273decc1a1d2b61abcdd1fb25d73bf38408a430c0c1eb65a97c17ec020cdf6",
+      "file": "wl-adverse-adj-unfavorable.json"
+    },
+    {
+      "senseId": "wl-acute-adj-severe",
+      "lemma": "acute",
+      "pos": "adjective",
+      "senseKey": "severe_or_sharp",
+      "contentVersion": "1.0.1",
+      "contentHash": "8b622388992d3b8477350191af412c64eef2885e635cb3c36abe52b07d83e718",
+      "file": "wl-acute-adj-severe.json"
+    },
+    {
+      "senseId": "wl-susceptible-adj-vulnerable",
+      "lemma": "susceptible",
+      "pos": "adjective",
+      "senseKey": "likely_affected",
+      "contentVersion": "1.0.0",
+      "contentHash": "dc30d721a0a540b8fb653a41339506b6daeafaa269caa1a5cd1ba54871b00406",
+      "file": "wl-susceptible-adj-vulnerable.json"
+    },
+    {
+      "senseId": "wl-fragile-adj-delicate",
+      "lemma": "fragile",
+      "pos": "adjective",
+      "senseKey": "easily_damaged",
+      "contentVersion": "1.0.1",
+      "contentHash": "96f6ace638c1f93814a37d2382b9f1f37cb7f51b55982496307c7a9cce7d36ec",
+      "file": "wl-fragile-adj-delicate.json"
+    },
+    {
+      "senseId": "wl-negligible-adj-minimal",
+      "lemma": "negligible",
+      "pos": "adjective",
+      "senseKey": "too_small_to_matter",
+      "contentVersion": "1.0.1",
+      "contentHash": "bd96ef58ba06508d7b58a87be8a82ea24eeb0b263d1687c2c2e5bc7cf5c80641",
+      "file": "wl-negligible-adj-minimal.json"
+    },
+    {
+      "senseId": "wl-unprecedented-adj-novel",
+      "lemma": "unprecedented",
+      "pos": "adjective",
+      "senseKey": "never_before_seen",
+      "contentVersion": "1.0.1",
+      "contentHash": "f81c9f4439958269e7d69331f0c87b8fe06f3b593cf6298c4e5240729d24a187",
+      "file": "wl-unprecedented-adj-novel.json"
+    },
+    {
+      "senseId": "wl-ubiquitous-adj-everywhere",
+      "lemma": "ubiquitous",
+      "pos": "adjective",
+      "senseKey": "present_everywhere",
+      "contentVersion": "1.0.1",
+      "contentHash": "b4914281eb88973df132fde57315ae6973351b5f0160b3ddd49daca5eb3556df",
+      "file": "wl-ubiquitous-adj-everywhere.json"
+    },
+    {
+      "senseId": "wl-pervasive-adj-widespread",
+      "lemma": "pervasive",
+      "pos": "adjective",
+      "senseKey": "spreading_widely",
+      "contentVersion": "1.0.0",
+      "contentHash": "a5536045c6cdffe33b93d104ad4ad352b614c935fb929c30c18d43c07376a36e",
+      "file": "wl-pervasive-adj-widespread.json"
+    },
+    {
+      "senseId": "wl-imminent-adj-impending",
+      "lemma": "imminent",
+      "pos": "adjective",
+      "senseKey": "about_to_happen",
+      "contentVersion": "1.0.0",
+      "contentHash": "3667c71179dd8a4c0472ff4d14a727eb2c0f2294219583e27928e150ae94a124",
+      "file": "wl-imminent-adj-impending.json"
+    },
+    {
+      "senseId": "wl-inadvertently-adv-unintentionally",
+      "lemma": "inadvertently",
+      "pos": "adverb",
+      "senseKey": "without_intention",
+      "contentVersion": "1.0.2",
+      "contentHash": "e1e7f86711fae8e5a951fa6ffcfdc93f238b04f455171b12ed433f50d77ac5da",
+      "file": "wl-inadvertently-adv-unintentionally.json"
+    },
+    {
+      "senseId": "wl-substantially-adv-considerably",
+      "lemma": "substantially",
+      "pos": "adverb",
+      "senseKey": "to_a_great_extent",
+      "contentVersion": "1.0.1",
+      "contentHash": "5878a2ee12be741b5ff3a5a4119c0c98de40433a77be53de46c6ef465ab750f5",
+      "file": "wl-substantially-adv-considerably.json"
+    },
+    {
+      "senseId": "wl-simultaneously-adv-concurrently",
+      "lemma": "simultaneously",
+      "pos": "adverb",
+      "senseKey": "at_same_time",
+      "contentVersion": "1.0.2",
+      "contentHash": "88b381abdc0e4cf70c2f087f30ff029371844601a817eb91cf36e771f54f08f4",
+      "file": "wl-simultaneously-adv-concurrently.json"
+    },
+    {
+      "senseId": "wl-adversely-adv-unfavorably",
+      "lemma": "adversely",
+      "pos": "adverb",
+      "senseKey": "in_a_harmful_way",
+      "contentVersion": "1.0.2",
+      "contentHash": "e0c85b4d8947399f8f0b75181e73254474de3003f2d1a7a28ef5969dfaae7cc8",
+      "file": "wl-adversely-adv-unfavorably.json"
+    },
+    {
+      "senseId": "wl-predominantly-adv-mainly",
+      "lemma": "predominantly",
+      "pos": "adverb",
+      "senseKey": "for_the_most_part",
+      "contentVersion": "1.0.1",
+      "contentHash": "3c3094bc38091c1373dbdb8d73d59e20f65693c657b5f7f2d5bea0123ee8c69c",
+      "file": "wl-predominantly-adv-mainly.json"
+    },
+    {
+      "senseId": "wl-consistently-adv-steadily",
+      "lemma": "consistently",
+      "pos": "adverb",
+      "senseKey": "in_same_way",
+      "contentVersion": "1.0.0",
+      "contentHash": "a531ff985a48e2666af6417b6ce4968626d7a2ed4377b87462b9706a6c047219",
+      "file": "wl-consistently-adv-steadily.json"
+    },
+    {
+      "senseId": "wl-conversely-adv-opposite",
+      "lemma": "conversely",
+      "pos": "adverb",
+      "senseKey": "in_opposite_way",
+      "contentVersion": "1.0.1",
+      "contentHash": "d9c22e0a0579442087a67f9a20da16eefb1b4974f7d861eb07eab928624b9faf",
+      "file": "wl-conversely-adv-opposite.json"
+    },
+    {
+      "senseId": "wl-drastically-adv-severely",
+      "lemma": "drastically",
+      "pos": "adverb",
+      "senseKey": "severely_radically",
+      "contentVersion": "1.0.0",
+      "contentHash": "6875469000d159a726ad3bb96ed2b913c63eadbb715740b9ad51031c1cbec226",
+      "file": "wl-drastically-adv-severely.json"
+    },
+    {
+      "senseId": "wl-exclusively-adv-solely",
+      "lemma": "exclusively",
+      "pos": "adverb",
+      "senseKey": "solely_only",
+      "contentVersion": "1.0.0",
+      "contentHash": "3782d69b13fb834fec20d39aff83e0a8c2a4dca33edfcc614cec969a510a397f",
+      "file": "wl-exclusively-adv-solely.json"
+    },
+    {
+      "senseId": "wl-inevitably-adv-unavoidably",
+      "lemma": "inevitably",
+      "pos": "adverb",
+      "senseKey": "as_certain_result",
+      "contentVersion": "1.0.1",
+      "contentHash": "fb544ee412dfaa4c20c4c59dc003c34e8c905f5657648c45ccb945965641f5ae",
+      "file": "wl-inevitably-adv-unavoidably.json"
+    },
+    {
+      "senseId": "wl-account-for-mwe-explain",
+      "lemma": "account for",
+      "pos": "mwe",
+      "senseKey": "explain_phenomenon",
+      "contentVersion": "1.0.3",
+      "contentHash": "42c3f54147f0cbe9503be70c1e05fdb212634761bd4beaf98aab883bfe7c06fd",
+      "file": "wl-account-for-mwe-explain.json"
+    },
+    {
+      "senseId": "wl-account-for-mwe-constitute",
+      "lemma": "account for",
+      "pos": "mwe",
+      "senseKey": "constitute_proportion",
+      "contentVersion": "1.0.1",
+      "contentHash": "3e61c68bf7f98101783b92e5393dbbb817ff573d088d9653ae2f2e7c12038115",
+      "file": "wl-account-for-mwe-constitute.json"
+    },
+    {
+      "senseId": "wl-stem-from-mwe-originate",
+      "lemma": "stem from",
+      "pos": "mwe",
+      "senseKey": "originate_as_result",
+      "contentVersion": "1.0.1",
+      "contentHash": "b07dc5a83b0111359f92398aaf76de262f8243d371f9736ef2a101ffbefb603d",
+      "file": "wl-stem-from-mwe-originate.json"
+    },
+    {
+      "senseId": "wl-rule-out-mwe-exclude",
+      "lemma": "rule out",
+      "pos": "mwe",
+      "senseKey": "exclude_possibility",
+      "contentVersion": "1.0.1",
+      "contentHash": "50a405b5d09ea199be1bef95bef2ccaa826506538f6536b184ec07d82e2190a7",
+      "file": "wl-rule-out-mwe-exclude.json"
+    },
+    {
+      "senseId": "wl-cope-with-mwe-manage",
+      "lemma": "cope with",
+      "pos": "mwe",
+      "senseKey": "manage_difficulty",
+      "contentVersion": "1.0.1",
+      "contentHash": "14e53f7e6c1efdae90d71f628c5b62510a2ed8981f60f2045004eb489927e2ef",
+      "file": "wl-cope-with-mwe-manage.json"
+    },
+    {
+      "senseId": "wl-bring-about-mwe-cause",
+      "lemma": "bring about",
+      "pos": "mwe",
+      "senseKey": "cause_to_happen",
+      "contentVersion": "1.0.0",
+      "contentHash": "a9ebc6c79e914ccccb7fbd28ae6474e3163be705d7476a7fe103085ca204969d",
+      "file": "wl-bring-about-mwe-cause.json"
+    },
+    {
+      "senseId": "wl-give-rise-to-mwe-produce",
+      "lemma": "give rise to",
+      "pos": "mwe",
+      "senseKey": "cause_to_exist",
+      "contentVersion": "1.0.0",
+      "contentHash": "eab3ed5d1e1c17eef2beb5769e5c4a4612adae79e25cdbd05593d532dbb04d86",
+      "file": "wl-give-rise-to-mwe-produce.json"
+    },
+    {
+      "senseId": "wl-at-the-expense-of-mwe-sacrifice",
+      "lemma": "at the expense of",
+      "pos": "mwe",
+      "senseKey": "with_loss_to",
+      "contentVersion": "1.0.1",
+      "contentHash": "c37e1dfe44a824c8f39cc670eb21c51fe3cbdf1bf5434a138ea69f55dc13d443",
+      "file": "wl-at-the-expense-of-mwe-sacrifice.json"
+    },
+    {
+      "senseId": "wl-in-light-of-mwe-considering",
+      "lemma": "in light of",
+      "pos": "mwe",
+      "senseKey": "considering_evidence",
+      "contentVersion": "1.0.0",
+      "contentHash": "668ef340ba47bda3e8432669a919d72572f70e071b54c56413bb9d5f76bdb03b",
+      "file": "wl-in-light-of-mwe-considering.json"
+    },
+    {
+      "senseId": "wl-carry-out-mwe-conduct",
+      "lemma": "carry out",
+      "pos": "mwe",
+      "senseKey": "conduct_research",
+      "contentVersion": "1.0.0",
+      "contentHash": "79a82a425b48f9a5b03e543076f91d7e527cabe7cd3ccde6d4906788ced1592e",
+      "file": "wl-carry-out-mwe-conduct.json"
+    }
+  ]
+}
