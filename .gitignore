@@ -4,6 +4,7 @@ node_modules
 .env
 .env.local
 *.pdf
+!public/guides/outklas-essential-100-v1.0.pdf
 dist
 *.tsbuildinfo
 next-env.d.ts

@@ -16,8 +16,6 @@ function isLegacyJunk(pathname: string): boolean {
   return false;
 }
 
-const trackingParam = /^(utm_|gclid|fbclid|yclid|mc_|_ga)/i;
-
 const noindexExact = new Set(["/giris", "/dogrula", "/sifremi-unuttum", "/sifre-sifirla"]);
 const noindexPrefix = ["/bugun", "/kelime", "/baglac", "/setler", "/hatalar", "/ilerleme", "/rapor", "/profil", "/odeme", "/admin", "/oturum", "/dashboard", "/auth", "/api/"];
 
@@ -45,22 +43,11 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  const nextUrl = request.nextUrl.clone();
-  let changed = false;
-
+  // Trailing-slash redirects keep the original query string so campaign
+  // parameters survive the hop. Canonical SEO stays pathname-only below.
   if (pathname.length > 1 && pathname.endsWith("/")) {
+    const nextUrl = request.nextUrl.clone();
     nextUrl.pathname = pathname.slice(0, -1);
-    changed = true;
-  }
-
-  for (const key of [...searchParams.keys()]) {
-    if (trackingParam.test(key)) {
-      nextUrl.searchParams.delete(key);
-      changed = true;
-    }
-  }
-
-  if (changed) {
     return NextResponse.redirect(nextUrl, 308);
   }
 

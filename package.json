@@ -9,7 +9,8 @@
     "db:migrate": "tsx scripts/db-migrate.ts",
     "knowledge:sync": "tsx scripts/knowledge-sync.ts",
     "analysis": "tsx pipeline/cli.ts",
-    "analysis:pilot": "tsx pipeline/cli.ts pilot"
+    "analysis:pilot": "tsx pipeline/cli.ts pilot",
+    "lexicon": "tsx pipeline/lexicon/cli.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.14",
@@ -18,6 +19,7 @@
     "drizzle-orm": "^0.44.6",
     "next": "^15.5.4",
     "postgres": "^3.4.7",
+    "qrcode": "^1.5.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "zod": "^4.1.11"
@@ -26,8 +28,10 @@
     "@napi-rs/canvas": "^0.1.100",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/node": "^24.6.0",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
+    "jsqr": "^1.4.0",
     "pdfjs-dist": "^5.6.205",
     "tailwindcss": "^4.1.14",
     "tesseract.js": "^7.0.0",
