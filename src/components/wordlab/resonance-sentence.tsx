@@ -89,7 +89,7 @@ export function ResonanceSentence({
               return (
                 <mark
                   key={idx}
-                  className="rounded-md bg-pine px-1.5 py-0.5 font-semibold text-pine-ink"
+                  className="rounded-md bg-acid px-1.5 py-0.5 font-sans text-[0.95em] font-bold text-[#101408] ring-2 ring-pine underline decoration-2 underline-offset-2"
                 >
                   {seg.text}
                 </mark>

@@ -20,7 +20,7 @@ import {
   DEFAULT_SCHEDULING_POLICY,
   type UserSenseMastery,
 } from "./learning";
-import { resolveSignalSpans } from "./resonance";
+import { buildSentenceSegments, resolveSignalSpans } from "./resonance";
 import { gradeActiveRecall, normalizeRecallAnswer, type WordPack } from "./schema";
 import { buildDailySession, buildRevengeSession, type SessionExerciseCandidate } from "./session";
 import {
@@ -191,6 +191,68 @@ describe("WordLab: Answer key protection", () => {
     expect(serialized).not.toContain("fitExplanationTr");
     expect(client.revealedHints).toHaveLength(0);
     expect(client.revealedSignals).toHaveLength(0);
+  });
+
+  it("highlights every Essential 100 word_detective target, including packs that omit highlightedSpan", () => {
+    const dir = path.join(process.cwd(), "src/content/wordlab/essential-100");
+    const files = readdirSync(dir).filter((file) => file.startsWith("wl-") && file.endsWith(".json"));
+    expect(files).toHaveLength(100);
+
+    let missingSpanCount = 0;
+    for (const file of files) {
+      const frozen = JSON.parse(readFileSync(path.join(dir, file), "utf8")) as { pack: WordPack };
+      const ctx = frozen.pack.contexts.find((item) => item.kind === "word_detective");
+      expect(ctx, file).toBeTruthy();
+      if (!ctx!.highlightedSpan) missingSpanCount += 1;
+
+      const client = sanitizeExerciseForClient(
+        {
+          position: 0,
+          senseId: frozen.pack.senseId,
+          exerciseId: ctx!.exerciseId,
+          kind: "word_detective",
+          bucket: "revenge",
+          isUnseenContext: true,
+        },
+        { id: ctx!.exerciseId, kind: ctx!.kind, domain: ctx!.domain, payload: ctx },
+        0,
+        false,
+      );
+      const expected = ctx!.highlightedSpan ?? ctx!.targetSurfaceForm;
+      expect(client.highlightedSpan, frozen.pack.senseId).toBe(expected);
+      expect(JSON.stringify(client)).not.toContain("correctOptionId");
+
+      const segments = buildSentenceSegments(client.sentence, [], {
+        visibleHintLevel: 0,
+        highlightedSpan: client.highlightedSpan,
+      });
+      expect(
+        segments.some(
+          (segment) =>
+            segment.isHighlightedTarget && segment.text.toLowerCase() === expected.toLowerCase(),
+        ),
+        frozen.pack.senseId,
+      ).toBe(true);
+
+      const hunt = frozen.pack.contexts.find((item) => item.kind === "context_hunt")!;
+      const huntClient = sanitizeExerciseForClient(
+        {
+          position: 1,
+          senseId: frozen.pack.senseId,
+          exerciseId: hunt.exerciseId,
+          kind: hunt.kind,
+          bucket: "revenge",
+          isUnseenContext: true,
+        },
+        { id: hunt.exerciseId, kind: hunt.kind, domain: hunt.domain, payload: hunt },
+        0,
+        false,
+      );
+      expect(huntClient.highlightedSpan, frozen.pack.senseId).toBeUndefined();
+      expect(huntClient.sentence).toContain("_____");
+    }
+
+    expect(missingSpanCount).toBeGreaterThan(0);
   });
 });
 

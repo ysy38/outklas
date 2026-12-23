@@ -568,7 +568,11 @@ export function sanitizeExerciseForClient(
     isUnseenContext: slot.isUnseenContext,
     domain: ctx.domain,
     sentence: ctx.sentence,
-    ...(ctx.highlightedSpan ? { highlightedSpan: ctx.highlightedSpan } : {}),
+    ...(ctx.kind === "word_detective"
+      ? { highlightedSpan: ctx.highlightedSpan ?? ctx.targetSurfaceForm }
+      : ctx.highlightedSpan
+        ? { highlightedSpan: ctx.highlightedSpan }
+        : {}),
     options: (() => {
       const mapped = ctx.options.map((o) => ({ id: o.id, text: o.text }));
       return shuffleSeed ? shuffleOptionsBySeed(mapped, shuffleSeed) : mapped;
