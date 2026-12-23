@@ -47,7 +47,7 @@ import {
 } from "@/server/wordlab";
 import { eq } from "drizzle-orm";
 import { getDb, profiles } from "@/db/client";
-import { wlExercises, wlSenses } from "@/db/wordlab-schema";
+import { wlExercises, wlSenses, wlUserMastery } from "@/db/wordlab-schema";
 import { hashPassword } from "@/server/password";
 
 describe("WordLab: Feature flag isolation", () => {
@@ -438,6 +438,33 @@ describe("WordLab: Session builder (first-day, due priority, revenge)", () => {
     const revenge = buildRevengeSession({ pool, masteryBySense });
     expect(revenge.slots.length).toBe(1);
     expect(revenge.slots[0].exerciseId).not.toBe("sense-1-ch1");
+  });
+
+  it("queues one alternate-context item for every unresolved mistake and ignores cleared lapses", () => {
+    const now = new Date("2026-12-09T10:00:00Z");
+    const masteryBySense = new Map<string, UserSenseMastery>();
+    for (let i = 1; i <= 4; i++) {
+      masteryBySense.set(`sense-${i}`, {
+        ...createInitialMastery(`sense-${i}`, now),
+        state: "DISCOVERED",
+        unresolvedMistake: true,
+        lastMissedExerciseId: `sense-${i}-ch1`,
+        seenExerciseIds: [`sense-${i}-ch1`],
+        lapses: 1,
+      });
+    }
+    masteryBySense.set("sense-5", {
+      ...createInitialMastery("sense-5", now),
+      state: "LEARNING",
+      unresolvedMistake: false,
+      lastMissedExerciseId: null,
+      seenExerciseIds: ["sense-5-ch1", "sense-5-wd1"],
+      lapses: 2,
+    });
+    const revenge = buildRevengeSession({ pool, masteryBySense });
+    expect(revenge.slots).toHaveLength(4);
+    expect(new Set(revenge.slots.map((slot) => slot.senseId))).toEqual(new Set(["sense-1", "sense-2", "sense-3", "sense-4"]));
+    expect(revenge.slots.every((slot) => slot.exerciseId !== `${slot.senseId}-ch1`)).toBe(true);
   });
 });
 
@@ -850,5 +877,103 @@ describe("WordLab: Session summary persistence", () => {
     expect(resumed.independentCorrectCount).toBe(1);
     expect(resumed.assistedCorrectCount).toBe(1);
     expect(resumed.independentCorrectCount + resumed.assistedCorrectCount).toBe(resumed.correctCount);
+  });
+});
+
+describe("WordLab: Revenge round tracks every unresolved mistake", () => {
+  it("starts a new revenge round for later mistakes instead of replaying a finished one-item session", { timeout: 60_000 }, async () => {
+    const db = await getDb();
+    const userId = randomUUID();
+    await db.insert(profiles).values({
+      id: userId,
+      email: `wlr-${userId.slice(0, 8)}@test.local`,
+      passwordHash: hashPassword("secret123"),
+      role: "learner",
+      onboardingCompleted: true,
+    });
+
+    await ensureWordLabReady();
+    const published = await db.select().from(wlSenses);
+    const frozen = published.filter((row) => row.status === "published" && !row.id.startsWith("wl-starter-"));
+    if (frozen.length === 0) {
+      for (const pack of STARTER_VERIFIED_WORDPACKS) {
+        await updateEditorialWordPackStatus(pack.senseId, "published", userId, "test editorial publish");
+      }
+    }
+
+    const active = (await db.select().from(wlSenses)).filter((row) => row.status === "published");
+    const frozenActive = active.filter((row) => !row.id.startsWith("wl-starter-"));
+    const senses = (frozenActive.length > 0 ? frozenActive : active).slice(0, 4);
+    expect(senses).toHaveLength(4);
+
+    const exercises = await db.select().from(wlExercises);
+    const markMiss = async (senseId: string) => {
+      const missed = exercises.find((row) => row.senseId === senseId && row.kind === "context_hunt");
+      expect(missed).toBeTruthy();
+      await db
+        .insert(wlUserMastery)
+        .values({
+          profileId: userId,
+          senseId,
+          state: "DISCOVERED",
+          seenExerciseIds: [missed!.id],
+          lapses: 1,
+          unresolvedMistake: true,
+          lastMissedExerciseId: missed!.id,
+          dueAt: new Date(),
+        })
+        .onConflictDoUpdate({
+          target: [wlUserMastery.profileId, wlUserMastery.senseId],
+          set: {
+            state: "DISCOVERED",
+            seenExerciseIds: [missed!.id],
+            lapses: 1,
+            unresolvedMistake: true,
+            lastMissedExerciseId: missed!.id,
+            dueAt: new Date(),
+          },
+        });
+    };
+
+    await markMiss(senses[0]!.id);
+    const firstRound = await startOrResumeWordLabSession(userId, "revenge");
+    expect(firstRound.exercises).toHaveLength(1);
+    expect(firstRound.exercises[0]!.senseId).toBe(senses[0]!.id);
+
+    const firstExercise = firstRound.exercises[0]!;
+    const payloadRows = await db.select().from(wlExercises).where(eq(wlExercises.id, firstExercise.exerciseId)).limit(1);
+    const payload = payloadRows[0]!.payload as { correctOptionId?: string; options?: Array<{ id: string }>; acceptedVariants?: string[] };
+    const wrong =
+      payloadRows[0]!.kind === "active_recall"
+        ? "not-the-lemma"
+        : payload.options!.find((option) => option.id !== payload.correctOptionId)!.id;
+    const submit = await submitSessionAnswer({
+      profileId: userId,
+      sessionId: firstRound.sessionId,
+      exerciseId: firstExercise.exerciseId,
+      submittedResponse: wrong,
+      durationMs: 1100,
+      idempotencyKey: `revenge-first-${randomUUID()}`,
+    });
+    expect(submit.feedback?.correct).toBe(false);
+    expect(submit.sessionCompleted).toBe(true);
+
+    for (const sense of senses.slice(1)) {
+      await markMiss(sense.id);
+    }
+
+    const dash = await getWordLabDashboard(userId);
+    expect(dash.unresolvedMistakesCount).toBe(4);
+    expect(dash.revengeSession).toBeNull();
+
+    const secondRound = await startOrResumeWordLabSession(userId, "revenge");
+    expect(secondRound.sessionId).not.toBe(firstRound.sessionId);
+    expect(secondRound.status).toBe("active");
+    expect(secondRound.exercises).toHaveLength(4);
+    expect(new Set(secondRound.exercises.map((exercise) => exercise.senseId))).toEqual(new Set(senses.map((sense) => sense.id)));
+    for (const exercise of secondRound.exercises) {
+      const missed = exercises.find((row) => row.senseId === exercise.senseId && row.kind === "context_hunt");
+      expect(exercise.exerciseId).not.toBe(missed!.id);
+    }
   });
 });

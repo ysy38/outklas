@@ -102,6 +102,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/*
+  Cream stays a light paper surface in dark mode, but body ink flips to cream.
+  Restore paper-theme type and fills on cream panels so inherited light text
+  does not sit on a light box. Leave --cream itself unchanged: bg-cream reads it.
+*/
+.dark .bg-cream {
+  color: #14150f;
+  --ink: #14150f;
+  --muted: #5c6056;
+  --line: #ddd9c8;
+  --pine: #3f5c0a;
+  --pine-deep: #2f4507;
+  --gold: #3f5c0a;
+}
+
 /* Warm paper wash — soft acid glow without washing out type */
 html:not(.dark) body {
   background-color: var(--paper);

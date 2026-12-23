@@ -737,13 +737,19 @@ export async function getWordLabDashboard(profileId: string, now: Date = new Dat
   const db = await getDb();
   const today = toStudyDay(now);
 
-  const [publishedSenses, masteryRows, todaySessions, recentAttempts] = await Promise.all([
+  const [publishedSenses, masteryRows, todaySessions, todayRevengeSessions, recentAttempts] = await Promise.all([
     db.select({ id: wlSenses.id }).from(wlSenses).where(eq(wlSenses.status, "published")),
     db.select().from(wlUserMastery).where(eq(wlUserMastery.profileId, profileId)),
     db
       .select()
       .from(wlSessions)
       .where(and(eq(wlSessions.profileId, profileId), eq(wlSessions.day, today), eq(wlSessions.mode, "daily")))
+      .orderBy(desc(wlSessions.startedAt))
+      .limit(1),
+    db
+      .select()
+      .from(wlSessions)
+      .where(and(eq(wlSessions.profileId, profileId), eq(wlSessions.day, today), eq(wlSessions.mode, "revenge")))
       .orderBy(desc(wlSessions.startedAt))
       .limit(1),
     db
@@ -769,12 +775,17 @@ export async function getWordLabDashboard(profileId: string, now: Date = new Dat
 
   let dueReviewsCount = 0;
   let unresolvedMistakesCount = 0;
+  const publishedIds = new Set(publishedSenses.map((sense) => sense.id));
+  const frozenPublished = publishedSenses.filter((sense) => !sense.id.startsWith("wl-starter-"));
+  const activeSenseIds = new Set((frozenPublished.length > 0 ? frozenPublished : publishedSenses).map((sense) => sense.id));
 
   for (const row of masteryRows) {
     const state = row.state as MasteryState;
     if (state in counts) counts[state] += 1;
     if (row.dueAt.getTime() <= now.getTime() && state !== "NEW") dueReviewsCount += 1;
-    if (row.unresolvedMistake) unresolvedMistakesCount += 1;
+    if (row.unresolvedMistake && activeSenseIds.has(row.senseId) && publishedIds.has(row.senseId)) {
+      unresolvedMistakesCount += 1;
+    }
   }
 
   const touchedSenses = masteryRows.filter((m) => m.state !== "NEW").length;
@@ -782,6 +793,8 @@ export async function getWordLabDashboard(profileId: string, now: Date = new Dat
 
   const activeSession = todaySessions[0] ?? null;
   const totalSlots = activeSession ? (activeSession.slots as PlannedSessionSlot[]).length : 0;
+  const latestRevenge = todayRevengeSessions[0] ?? null;
+  const revengeSlots = latestRevenge ? (latestRevenge.slots as PlannedSessionSlot[]).length : 0;
 
   return {
     publishedSenseCount: publishedSenses.length,
@@ -798,7 +811,112 @@ export async function getWordLabDashboard(profileId: string, now: Date = new Dat
           totalSlots,
         }
       : null,
+    revengeSession:
+      latestRevenge && latestRevenge.status === "active"
+        ? {
+            id: latestRevenge.id,
+            status: latestRevenge.status,
+            completedCount: latestRevenge.completedCount,
+            correctCount: latestRevenge.correctCount,
+            totalSlots: revengeSlots,
+          }
+        : null,
   };
+}
+
+type WordLabDb = Awaited<ReturnType<typeof getDb>>;
+
+async function loadWordLabPlanningContext(db: WordLabDb, profileId: string) {
+  const sessionStatuses = wordLabStagingSessionsEnabled() ? ["published", "staging"] : ["published"];
+  const publishedSenses = await db
+    .select({ id: wlSenses.id, priorityScore: wlSenses.priorityScore })
+    .from(wlSenses)
+    .where(inArray(wlSenses.status, sessionStatuses));
+
+  const frozenSenses = publishedSenses.filter((sense) => !sense.id.startsWith("wl-starter-"));
+  const activeSenses = frozenSenses.length > 0 ? frozenSenses : publishedSenses;
+  const senseIds = activeSenses.map((s) => s.id);
+  const priorityBySense = new Map(publishedSenses.map((s) => [s.id, s.priorityScore]));
+
+  const exerciseRows =
+    senseIds.length > 0
+      ? await db
+          .select({ id: wlExercises.id, senseId: wlExercises.senseId, kind: wlExercises.kind })
+          .from(wlExercises)
+          .where(inArray(wlExercises.senseId, senseIds))
+      : [];
+
+  const pool: SessionExerciseCandidate[] = exerciseRows
+    .filter((e) => e.kind !== "micro_reinforcement")
+    .map((e) => ({
+      senseId: e.senseId,
+      exerciseId: e.id,
+      kind: e.kind as SessionExerciseCandidate["kind"],
+      priorityScore: priorityBySense.get(e.senseId) ?? 50,
+    }));
+
+  const masteryRows = await db.select().from(wlUserMastery).where(eq(wlUserMastery.profileId, profileId));
+  const masteryBySense = new Map(masteryRows.map((row) => [row.senseId, rowToMastery(row)]));
+  return { pool, masteryBySense };
+}
+
+async function insertPlannedWordLabSession(
+  db: WordLabDb,
+  input: {
+    profileId: string;
+    mode: "daily" | "revenge";
+    day: string;
+    now: Date;
+    planned: ReturnType<typeof buildDailySession>;
+  },
+) {
+  const id = randomUUID();
+  await db.insert(wlSessions).values({
+    id,
+    profileId: input.profileId,
+    mode: input.mode,
+    day: input.day,
+    status: input.planned.slots.length === 0 ? "completed" : "active",
+    slots: input.planned.slots,
+    hintState: {},
+    completedCount: 0,
+    correctCount: 0,
+    coverageLimitations: input.planned.coverageLimitations,
+    completedAt: input.planned.slots.length === 0 ? input.now : null,
+  });
+  const inserted = await db.select().from(wlSessions).where(eq(wlSessions.id, id)).limit(1);
+  return inserted[0]!;
+}
+
+async function expandActiveRevengeSession(
+  db: WordLabDb,
+  session: typeof wlSessions.$inferSelect,
+  profileId: string,
+) {
+  const { pool, masteryBySense } = await loadWordLabPlanningContext(db, profileId);
+  const planned = buildRevengeSession({ pool, masteryBySense });
+  const currentSlots = session.slots as PlannedSessionSlot[];
+  const presentSenses = new Set(currentSlots.map((slot) => slot.senseId));
+  const presentExercises = new Set(currentSlots.map((slot) => slot.exerciseId));
+  const appended = planned.slots.filter(
+    (slot) => !presentSenses.has(slot.senseId) && !presentExercises.has(slot.exerciseId),
+  );
+  if (appended.length === 0) return session;
+
+  const slots = [
+    ...currentSlots,
+    ...appended.map((slot, index) => ({ ...slot, position: currentSlots.length + index })),
+  ];
+  const coverageLimitations = [
+    ...((session.coverageLimitations as string[]) ?? []),
+    ...planned.coverageLimitations.filter((note) => !((session.coverageLimitations as string[]) ?? []).includes(note)),
+  ];
+  await db
+    .update(wlSessions)
+    .set({ slots, coverageLimitations })
+    .where(eq(wlSessions.id, session.id));
+  const updated = await db.select().from(wlSessions).where(eq(wlSessions.id, session.id)).limit(1);
+  return updated[0] ?? session;
 }
 
 export async function startOrResumeWordLabSession(
@@ -810,7 +928,6 @@ export async function startOrResumeWordLabSession(
   const db = await getDb();
   const today = toStudyDay(now);
 
-  // Resume active session for today if one exists
   const existing = await db
     .select()
     .from(wlSessions)
@@ -820,59 +937,36 @@ export async function startOrResumeWordLabSession(
 
   let session = existing[0] ?? null;
 
-  if (!session) {
-    const sessionStatuses = wordLabStagingSessionsEnabled() ? ["published", "staging"] : ["published"];
-    const publishedSenses = await db
-      .select({ id: wlSenses.id, priorityScore: wlSenses.priorityScore })
-      .from(wlSenses)
-      .where(inArray(wlSenses.status, sessionStatuses));
+  if (mode === "revenge" && session?.status === "active") {
+    session = await expandActiveRevengeSession(db, session, profileId);
+  }
 
-    const frozenSenses = publishedSenses.filter((sense) => !sense.id.startsWith("wl-starter-"));
-    const activeSenses = frozenSenses.length > 0 ? frozenSenses : publishedSenses;
-    const senseIds = activeSenses.map((s) => s.id);
-    const priorityBySense = new Map(publishedSenses.map((s) => [s.id, s.priorityScore]));
+  let revengeNeedsNewRound = false;
+  if (mode === "revenge" && session?.status === "completed") {
+    const planning = await loadWordLabPlanningContext(db, profileId);
+    revengeNeedsNewRound = buildRevengeSession(planning).slots.length > 0;
+  }
 
-    const exerciseRows =
-      senseIds.length > 0
-        ? await db
-            .select({ id: wlExercises.id, senseId: wlExercises.senseId, kind: wlExercises.kind })
-            .from(wlExercises)
-            .where(inArray(wlExercises.senseId, senseIds))
-        : [];
-
-    const pool: SessionExerciseCandidate[] = exerciseRows
-      .filter((e) => e.kind !== "micro_reinforcement")
-      .map((e) => ({
-        senseId: e.senseId,
-        exerciseId: e.id,
-        kind: e.kind as SessionExerciseCandidate["kind"],
-        priorityScore: priorityBySense.get(e.senseId) ?? 50,
-      }));
-
-    const masteryRows = await db.select().from(wlUserMastery).where(eq(wlUserMastery.profileId, profileId));
-    const masteryBySense = new Map(masteryRows.map((row) => [row.senseId, rowToMastery(row)]));
-
+  if (!session || revengeNeedsNewRound) {
+    const { pool, masteryBySense } = await loadWordLabPlanningContext(db, profileId);
     const planned =
       mode === "revenge"
         ? buildRevengeSession({ pool, masteryBySense })
         : buildDailySession({ now, pool, masteryBySense, targetSize: 7 });
 
-    const id = randomUUID();
-    await db.insert(wlSessions).values({
-      id,
-      profileId,
-      mode,
-      day: today,
-      status: planned.slots.length === 0 ? "completed" : "active",
-      slots: planned.slots,
-      hintState: {},
-      completedCount: 0,
-      correctCount: 0,
-      coverageLimitations: planned.coverageLimitations,
-      completedAt: planned.slots.length === 0 ? now : null,
-    });
-    const inserted = await db.select().from(wlSessions).where(eq(wlSessions.id, id)).limit(1);
-    session = inserted[0];
+    if (!(mode === "revenge" && planned.slots.length === 0 && session?.status === "completed")) {
+      session = await insertPlannedWordLabSession(db, {
+        profileId,
+        mode,
+        day: today,
+        now,
+        planned,
+      });
+    }
+  }
+
+  if (!session) {
+    throw new Error("WordLab session could not be started.");
   }
 
   const slots = session.slots as PlannedSessionSlot[];

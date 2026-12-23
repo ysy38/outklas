@@ -129,7 +129,7 @@ export default async function KelimePage() {
 
   // Feature flag ON + Authenticated: WordLab Student Dashboard (real persisted data only)
   const dashboard = await getWordLabDashboard(profile.id);
-  const { masteryCounts, dueReviewsCount, unresolvedMistakesCount, todaySession, publishedSenseCount } = dashboard;
+  const { masteryCounts, dueReviewsCount, unresolvedMistakesCount, todaySession, revengeSession, publishedSenseCount } = dashboard;
 
   return (
     <>
@@ -172,22 +172,30 @@ export default async function KelimePage() {
             <article className="rounded-3xl border border-line bg-card p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">Rövanş Turu</p>
               <h2 className="mt-2 font-serif text-2xl text-ink">
-                {unresolvedMistakesCount > 0
-                  ? `${unresolvedMistakesCount} çözülmemiş hata`
-                  : "Bekleyen rövanş hatan yok"}
+                {revengeSession
+                  ? `Devam eden rövanş (${revengeSession.completedCount}/${revengeSession.totalSlots})`
+                  : unresolvedMistakesCount > 0
+                    ? `${unresolvedMistakesCount} çözülmemiş hata`
+                    : "Bekleyen rövanş hatan yok"}
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted">
-                Yanlış yaptığın kelimeler aynı cümleyi ezberletmek yerine farklı akademik bağlamlarla tekrar karşına gelir.
+                {unresolvedMistakesCount > 0
+                  ? `Her çözülmemiş hata için ayrı bir soru gelir. Yanlış yaptığın kelimeler aynı cümleyi ezberletmek yerine farklı akademik bağlamlarla tekrar karşına çıkar.`
+                  : "Yanlış yaptığın kelimeler aynı cümleyi ezberletmek yerine farklı akademik bağlamlarla tekrar karşına gelir."}
               </p>
               <Link
                 href="/kelime/rovans"
                 className={`mt-5 inline-block rounded-full px-5 py-2.5 text-sm font-semibold transition ${
-                  unresolvedMistakesCount > 0
+                  unresolvedMistakesCount > 0 || revengeSession
                     ? "border border-pine bg-paper text-pine hover:bg-pine hover:text-pine-ink"
                     : "border border-line bg-paper text-muted"
                 }`}
               >
-                {unresolvedMistakesCount > 0 ? "Rövanşa Başla →" : "Rövanş Sayfası →"}
+                {revengeSession
+                  ? "Rövanşa Devam Et →"
+                  : unresolvedMistakesCount > 0
+                    ? "Rövanşa Başla →"
+                    : "Rövanş Sayfası →"}
               </Link>
             </article>
           </div>

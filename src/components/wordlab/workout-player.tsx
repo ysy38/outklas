@@ -295,6 +295,14 @@ export function WordLabWorkoutPlayer({ initialSession }: { initialSession: Sessi
           <Link href="/kelime" className="rounded-full bg-pine px-5 py-2.5 text-sm font-semibold">
             WordLab Paneline Dön
           </Link>
+          {initialSession.mode === "revenge" ? (
+            <Link
+              href="/kelime/rovans"
+              className="rounded-full border border-pine bg-paper px-5 py-2.5 text-sm font-semibold text-pine hover:bg-pine hover:text-pine-ink"
+            >
+              Kalan hataları kontrol et
+            </Link>
+          ) : null}
           <Link
             href="/kelime/koleksiyon"
             className="rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:border-pine"

@@ -222,15 +222,16 @@ export function buildDailySession(input: DailySessionInput): PlannedSession {
 }
 
 /**
- * Builds the optional Revenge Round (Rövanş) using unresolved mistakes and alternate contexts
- * (avoiding repeating the exact exercise ID that was missed whenever another context exists).
+ * Builds the optional Revenge Round (Rövanş) from currently unresolved mistakes
+ * and alternate contexts (avoiding the exact exercise ID that was missed whenever
+ * another context exists). Cleared historical lapses stay out of the queue so the
+ * dashboard count and the round length describe the same set of words.
  */
 export function buildRevengeSession(input: {
   pool: SessionExerciseCandidate[];
   masteryBySense: Map<string, UserSenseMastery>;
   maxSize?: number;
 }): PlannedSession {
-  const targetSize = input.maxSize ?? 5;
   const bySense = new Map<string, SessionExerciseCandidate[]>();
   for (const ex of input.pool) {
     const list = bySense.get(ex.senseId) ?? [];
@@ -239,11 +240,9 @@ export function buildRevengeSession(input: {
   }
 
   const mistakenSenses = [...input.masteryBySense.values()]
-    .filter((m) => m.unresolvedMistake || m.lapses > 0)
-    .sort((a, b) => {
-      if (a.unresolvedMistake !== b.unresolvedMistake) return a.unresolvedMistake ? -1 : 1;
-      return b.lapses - a.lapses;
-    });
+    .filter((m) => m.unresolvedMistake)
+    .sort((a, b) => b.lapses - a.lapses || a.senseId.localeCompare(b.senseId));
+  const targetSize = input.maxSize ?? mistakenSenses.length;
 
   const slots: PlannedSessionSlot[] = [];
   const usedExercises = new Set<string>();
