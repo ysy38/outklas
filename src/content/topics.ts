@@ -8,5 +8,5 @@ export const topicLinks: TopicLink[] = [
   { href: "/yds-70-80-90-nasil-alinir", label: "YDS’de 70, 80, 90", note: "Okuma tavanı, 56/64/72 doğru, band band bütçe" },
   { href: "/blog/yds-yokdil-100-saatlik-video-devri-neden-kapandi", label: "100 saatlik video izleme devri", note: "Bloom 2 Sigma adaptif modeli ve çeldirici analizi" },
   { href: "/blog/yds-yokdil-celdirici-nasil-tespit-edilir", label: "İki şık arasında kalma ve çeldirici tespiti", note: "3 katmanlı çeldirici analizi ve şık eleme taktikleri" },
-  { href: "/yds-puan-hesaplama", label: "YDS puan hesaplama", note: "Doğru sayısından puan ve düzey" },
+  { href: "/yds-puan-hesaplama", label: "YDS ve YÖKDİL puan hesaplama", note: "55, 65, 70, 80, 90 kaç net, hangi seviye ve TOEFL eşdeğeri" },
 ];

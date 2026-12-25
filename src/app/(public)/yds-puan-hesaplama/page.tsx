@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand } from "@/brand";
+import { brand, siteUrl } from "@/brand";
 import { ScoreCalculator } from "@/components/score-calculator";
 import { TopicLinks } from "@/components/topic-links";
 import { faqsFor } from "@/content/seo";
 import { yokdilBands } from "@/content/yokdil";
 import { ydsBlueprint } from "@/modules/exam/blueprint";
-import { scoreTable, ydsLevels } from "@/modules/exam/yds-points";
+import { scoreTable, targetBenchmarks, toeflEquivalency, ydsLevels } from "@/modules/exam/yds-points";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "YDS ve YÖKDİL puan hesaplama",
+  title: "YDS ve YÖKDİL Puan Hesaplama (55, 65, 70, 80, 90 Kaç Net & Seviye)",
   description:
-    "Doğru sayını yaz, YDS veya YÖKDİL puanın çıksın. 80 soruda her doğru 1,25 puandır; yanlış doğruyu götürmez. 56 doğru 70, 64 doğru 80, 72 doğru 90 eder.",
+    "YDS, e-YDS ve YÖKDİL puan hesaplama aracı. 55 (44 doğru), 65 (52), 70 (56), 80 (64) ve 90 (72) puan kaç net eder, hangi seviye ve TOEFL iBT karşılığı nedir hemen hesapla.",
   alternates: { canonical: "/yds-puan-hesaplama" },
 };
 
@@ -36,11 +36,13 @@ export default function ScorePage() {
       {
         "@type": "WebApplication",
         name: "YDS ve YÖKDİL puan hesaplama",
+        url: `${siteUrl}/yds-puan-hesaplama`,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
         offers: { "@type": "Offer", price: "0", priceCurrency: "TRY", priceValidUntil: brand.priceValidUntil },
         inLanguage: "tr-TR",
-        description: "Doğru sayısından YDS, e-YDS, YÖKDİL ve e-YÖKDİL puanını hesaplar. İptal edilen soruyu da hesaba katar.",
+        description:
+          "Doğru sayısından veya hedef puandan YDS, e-YDS, YÖKDİL ve e-YÖKDİL puanı, gereken net sayısı, harf düzeyi ve ÖSYM TOEFL iBT eşdeğerliğini hesaplar. İptal edilen soruyu da hesaba katar.",
       },
       {
         "@type": "FAQPage",
@@ -63,16 +65,54 @@ export default function ScorePage() {
             YDS · e-YDS · YÖKDİL · e-YÖKDİL
           </p>
           <h1 className="display-xl mt-6 font-serif">
-            YDS puan hesaplama: <span className="grad">kaç doğru, kaç puan.</span>
+            YDS ve YÖKDİL puan hesaplama: <span className="grad">kaç net, hangi seviye.</span>
           </h1>
           <p className="mt-6 text-lg leading-8 text-muted">
-            Doğru sayını yaz, puanın çıksın. YÖKDİL ve e-YÖKDİL’de de hesap aynıdır: 80 soru geçerliyken her doğru 1,25 puandır. Yanlış ve boş, doğru sayını düşürmez.
+            Doğru sayını yazarak puanını bul ya da hedef puanını seçip kaç net (doğru) gerektiğini hemen gör. YDS, e-YDS, YÖKDİL ve e-YÖKDİL’de 80 soru geçerliyken her doğru 1,25 puandır; yanlış ve boş puanını düşürmez.
           </p>
         </div>
         <div className="rise-in rise-in-late mt-10">
           <ScoreCalculator />
         </div>
         <p className="mt-4 text-xs text-muted">Bu hesap tahmindir, ÖSYM sonuç belgesinin yerini tutmaz.</p>
+      </section>
+
+      <section id="hedef-puanlar" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-5">
+        <div className="max-w-3xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold">Hızlı referans</p>
+          <h2 className="mt-4 text-4xl">50, 55, 65, 70, 80 ve 90 Puan Kaç Net Eder, Hangi Seviyedir?</h2>
+          <p className="mt-4 leading-8 text-muted">
+            <strong>Kısa yanıt:</strong> 80 soruluk sınavda yanlış doğruyu götürmediği için 50 puan 40 doğru, 55 puan 44 doğru, 65 puan 52 doğru, 70 puan 56 doğru, 80 puan 64 doğru ve 90 puan 72 doğru gerektirir. YDS sonuç belgesinde harf düzeyi (A–E) yer alır; YÖKDİL belgesinde harf düzeyi yazmaz ancak akademik başvurularda aynı puan eşikleri esas alınır.
+          </p>
+        </div>
+        <div className="mt-8 overflow-x-auto rounded-[28px] border border-line">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead className="bg-card/60 text-xs uppercase tracking-[0.12em] text-muted">
+              <tr>
+                <th className="px-4 py-3 font-medium">Hedef puan</th>
+                <th className="px-4 py-3 font-medium">Gereken doğru (net)</th>
+                <th className="px-4 py-3 font-medium">Hata hakkı</th>
+                <th className="px-4 py-3 font-medium">YDS düzeyi</th>
+                <th className="px-4 py-3 font-medium">Yaklaşık CEFR</th>
+                <th className="px-4 py-3 font-medium">TOEFL iBT (ÖSYM)</th>
+                <th className="px-4 py-3 font-medium">Yaygın kullanım</th>
+              </tr>
+            </thead>
+            <tbody>
+              {targetBenchmarks.map((row) => (
+                <tr key={row.score} className="border-t border-line">
+                  <td className="px-4 py-3 font-medium">{row.score} puan</td>
+                  <td className="px-4 py-3">{row.correct} doğru</td>
+                  <td className="px-4 py-3 text-muted">{row.maxWrong} soru</td>
+                  <td className="px-4 py-3 font-medium">{row.level}</td>
+                  <td className="px-4 py-3 text-muted">{row.cefr}</td>
+                  <td className="px-4 py-3">{row.toeflIbt ?? "—"}</td>
+                  <td className="px-4 py-3 text-muted">{row.usage}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-5">
@@ -98,13 +138,42 @@ export default function ScorePage() {
         </p>
       </section>
 
+      <section id="toefl-esdegerlik" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-5">
+        <div className="max-w-3xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold">Eşdeğerlik</p>
+          <h2 className="mt-4 text-4xl">ÖSYM YDS – TOEFL iBT Eşdeğerlik Tablosu</h2>
+          <p className="mt-4 leading-8 text-muted">
+            ÖSYM’nin uluslararası yabancı dil sınavları eşdeğerlik tablosunda YDS puanlarının TOEFL iBT karşılıkları 55 puandan başlar. Türkiye’de girilen TOEFL iBT sınavlarının eşdeğer sayılması için sınav merkezinin devlet üniversitesine ait olması ve sonuç belgesinin 2 yılı geçmemesi gerekir.
+          </p>
+        </div>
+        <div className="mt-8 overflow-x-auto rounded-[28px] border border-line">
+          <table className="w-full min-w-[320px] text-left text-sm">
+            <thead className="bg-card/60 text-xs uppercase tracking-[0.12em] text-muted">
+              <tr>
+                <th className="px-4 py-3 font-medium">YDS puanı</th>
+                <th className="px-4 py-3 font-medium">TOEFL iBT karşılığı</th>
+              </tr>
+            </thead>
+            <tbody>
+              {toeflEquivalency.map((row) => (
+                <tr key={row.yds} className="border-t border-line">
+                  <td className="px-4 py-2.5 font-medium">{row.yds}</td>
+                  <td className="px-4 py-2.5">{row.toeflIbt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs text-muted">Güncel eşdeğerlik ve kabul şartları için başvuru öncesinde ÖSYM’nin resmî eşdeğerlik dokümanını kontrol et.</p>
+      </section>
+
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-5">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-gold">80 soru geçerliyken</p>
           <h2 className="mt-4 text-4xl">Kaç doğru kaç puan?</h2>
         </div>
-        <div className="mt-8 overflow-hidden rounded-[28px] border border-line">
-          <table className="w-full text-left text-sm">
+        <div className="mt-8 overflow-x-auto rounded-[28px] border border-line">
+          <table className="w-full min-w-[320px] text-left text-sm">
             <thead className="bg-card/60 text-xs uppercase tracking-[0.12em] text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">Doğru</th>

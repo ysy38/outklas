@@ -56,7 +56,7 @@ export const updatedAt: Record<string, string> = {
   "/yds-taktikleri": "2026-11-04",
   "/yds-sifirdan-hazirlik": "2026-11-20",
   "/yds-70-80-90-nasil-alinir": "2026-11-20",
-  "/yds-puan-hesaplama": "2026-11-04",
+  "/yds-puan-hesaplama": "2026-12-25",
   "/yds-baglac-testi": "2026-10-15",
   "/yds-okudugunu-anlama": "2026-10-15",
   "/blog": "2026-11-19",

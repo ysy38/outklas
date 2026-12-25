@@ -69,6 +69,36 @@ export const siteFaqs: readonly Faq[] = [
     place: ["score"],
   },
   {
+    question: "YDS 55, 65, 70, 80 ve 90 puan için kaç net gerekir?",
+    answer:
+      "YDS’de yanlış doğruyu götürmediği için net sayısı doğrudan doğru sayısına eşittir. 80 soru geçerliyken 55 puan için 44 doğru, 65 puan için 52 doğru, 70 puan için 56 doğru, 80 puan için 64 doğru ve 90 puan için 72 doğru gerekir.",
+    place: ["score"],
+  },
+  {
+    question: "YÖKDİL’den 50 ve 55 almak için kaç net gerekir?",
+    answer:
+      "YÖKDİL’de 80 sorunun her biri 1,25 puandır ve yanlış cevaplar doğruyu eksiltmez. 50 puan için 40 doğru, 55 puan için 44 doğru yapmak yeterlidir. 55 puan, YÖK lisansüstü yönetmeliğinde doktora ve doçentlik başvuruları için aranan asgari taban puandır.",
+    place: ["score"],
+  },
+  {
+    question: "YDS ve YÖKDİL 55, 65, 70, 80 ve 90 puan hangi seviye?",
+    answer:
+      "YDS sonuç belgesinde 50–59 puan E, 60–69 puan D, 70–79 puan C, 80–89 puan B, 90–100 puan ise A düzeyidir. YÖKDİL belgesinde harf düzeyi yazmaz; ancak akademik karşılaştırmalarda 55 puan E (yaklaşık B1), 65 puan D, 70 puan C (B2), 80 puan B ve 90 puan A (C1) seviyesine karşılık gelir.",
+    place: ["score"],
+  },
+  {
+    question: "YDS 70, 80 ve 90 puan TOEFL iBT kaç eder?",
+    answer:
+      "ÖSYM’nin uluslararası yabancı dil eşdeğerlik tablosuna göre YDS 55 puan TOEFL iBT 66, 65 puan 78, 70 puan 84, 80 puan 96 ve 90 puan 108 puana eşdeğerdir. Türkiye’de alınan TOEFL iBT belgelerinin ÖSYM eşdeğerliği için devlet üniversitesi sınav merkezinde girilmiş olması ve 2 yılı geçmemesi gerekir.",
+    place: ["score"],
+  },
+  {
+    question: "YDS ve YÖKDİL puanı kaç yıl geçerli?",
+    answer:
+      "YDS, e-YDS ve YÖKDİL sonuçları KPSS A grubu ve kamu dil tazminatı başvurularında genel olarak 5 yıl geçerlidir. Yüksek lisans, doktora ve doçentlik gibi akademik başvurularda ise bazı kurumlar süre sınırı aramazken bazıları son 5 yılı şart koşar; güncel başvuru kılavuzu kontrol edilmelidir.",
+    place: ["score"],
+  },
+  {
     question: "e-YDS ile YDS puanı aynı mıdır?",
     answer:
       "Evet, aynıdır. İkisinde de 80 soru, 180 dakika ve doğru başına 1,25 puan vardır. Tek fark, e-YDS’nin bilgisayarda, YDS’nin kâğıt üzerinde yapılmasıdır.",
