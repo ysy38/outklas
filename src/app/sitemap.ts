@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/yds-taktikleri",
     "/yds-sifirdan-hazirlik",
     "/yds-70-80-90-nasil-alinir",
+    "/yds-mi-yokdil-mi",
+    "/yokdil-saglik",
     "/blog",
     "/blog/yds-yokdil-100-saatlik-video-devri-neden-kapandi",
     "/blog/yds-yokdil-celdirici-nasil-tespit-edilir",
@@ -31,7 +33,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}${path}`,
       ...(updated ? { lastModified: updated } : {}),
       changeFrequency: path === "" ? "daily" : path.startsWith("/rehber") ? "weekly" : "monthly",
-      priority: path === "" ? 1 : path === "/yds-hazirlik" || path === "/teshis" ? 0.9 : path.startsWith("/rehber") ? 0.8 : 0.7,
+      priority:
+        path === ""
+          ? 1
+          : path === "/yds-hazirlik" || path === "/teshis" || path === "/yds-puan-hesaplama" || path === "/deneme"
+            ? 0.9
+            : path === "/yds-mi-yokdil-mi" || path === "/yokdil-saglik" || path.startsWith("/rehber")
+              ? 0.8
+              : 0.7,
     };
   });
 }
