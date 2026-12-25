@@ -16,11 +16,15 @@ Outklas, öğrencinin yalnızca doğru ve yanlış sayılarını değil, yanlı�
 - [YDS ve YÖKDİL Akademik Kelime Rehberi](https://outklas.com/rehber/vocabulary): Akademik metinlerde sık çıkan fiil, sıfat, zarf ve phrasal verb yapılarını bağlam içinde ve unutma eğrisine göre çalıştıran kelime modülü.
 - [YDS ve YÖKDİL Puan Hesaplama (55, 65, 70, 80, 90 Kaç Net & Seviye)](https://outklas.com/yds-puan-hesaplama): Doğru sayısından veya hedef puandan gereken neti, hata hakkını, YDS harf düzeyini ve ÖSYM TOEFL iBT eşdeğerliğini hesaplayan ücretsiz araç.
 - [Ücretsiz Online YDS, e-YDS ve YÖKDİL Deneme Sınavı](https://outklas.com/deneme): 80 soru ve 180 dakikalık gerçek sınav süresinde süre takibi, şık eleme ve bölüm bazlı yanlış analizi sunan online deneme.
+- [Outklas Essential 100 Akademik Kelime PDF](https://outklas.com/guides/outklas-essential-100-v1.0.pdf): YDS ve YÖKDİL hazırlığı için ücretsiz indirilebilir temel akademik kelime PDF rehberi.
 
 ## Blog ve Sınav Strateji Rehberleri
 
+- [YDS ve YÖKDİL Çalışma Programı (4, 8 ve 12 Haftalık + Ücretsiz PDF)](https://outklas.com/yds-calisma-programi): Seviye ve kalan süreye göre uygulanabilir haftalık çalışma programı, çalışanlar için günlük 50–60 dakikalık rutin ve ücretsiz PDF kaynakları.
 - [YDS mi YÖKDİL mi Daha Kolay?](https://outklas.com/yds-mi-yokdil-mi): Soru dağılımı, zorluk farkı, doktora, doçentlik, TUS ve kamu dil tazminatı geçerliliği karşılaştırması.
 - [YÖKDİL Sağlık Hazırlık Rehberi](https://outklas.com/yokdil-saglik): Resmî ÖSYM çıkmış soru analizi yöntemi, yüksek frekanslı sağlık kelimeleri ve 4–12 haftalık çalışma programı.
+- [YÖKDİL Fen Bilimleri Hazırlık Rehberi](https://outklas.com/yokdil-fen): Resmî ÖSYM çıkmış soru analizi yöntemi, yüksek frekanslı fen-mühendislik kelimeleri ve 4–12 haftalık çalışma programı.
+- [YÖKDİL Sosyal Bilimler Hazırlık Rehberi](https://outklas.com/yokdil-sosyal): Resmî ÖSYM çıkmış soru analizi yöntemi, yüksek frekanslı sosyal bilimler kelimeleri ve 4–12 haftalık çalışma programı.
 - [YDS ve YÖKDİL’e 100 Saatlik Video İzleyerek Hazırlanma Devri Neden Kapandı?](https://outklas.com/blog/yds-yokdil-100-saatlik-video-devri-neden-kapandi): Bloom 2 Sigma Problemi ışığında klasik video kursları, birebir özel ders ve Outklas adaptif öğrenme modelinin zaman verimliliği ve 2026 maliyet karşılaştırması.
 - [YDS ve YÖKDİL’de İki Şık Arasında Kalma Sorunu: Çeldirici Nasıl Tespit Edilir?](https://outklas.com/blog/yds-yokdil-celdirici-nasil-tespit-edilir): ÖSYM sorularındaki dilbilgisel, sözdizimsel ve anlamsal çeldirici türlerinin sınıflandırması ve uygulamalı cümle tamamlama sorusu üzerinden şık eleme rehberi.
 

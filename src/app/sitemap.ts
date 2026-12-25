@@ -9,11 +9,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/yds-hazirlik",
+    "/yds-calisma-programi",
     "/yds-taktikleri",
     "/yds-sifirdan-hazirlik",
     "/yds-70-80-90-nasil-alinir",
     "/yds-mi-yokdil-mi",
     "/yokdil-saglik",
+    "/yokdil-fen",
+    "/yokdil-sosyal",
     "/blog",
     "/blog/yds-yokdil-100-saatlik-video-devri-neden-kapandi",
     "/blog/yds-yokdil-celdirici-nasil-tespit-edilir",
@@ -36,9 +39,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority:
         path === ""
           ? 1
-          : path === "/yds-hazirlik" || path === "/teshis" || path === "/yds-puan-hesaplama" || path === "/deneme"
+          : path === "/yds-hazirlik" || path === "/yds-calisma-programi" || path === "/teshis" || path === "/yds-puan-hesaplama" || path === "/deneme"
             ? 0.9
-            : path === "/yds-mi-yokdil-mi" || path === "/yokdil-saglik" || path.startsWith("/rehber")
+            : path === "/yds-mi-yokdil-mi" || path === "/yokdil-saglik" || path === "/yokdil-fen" || path === "/yokdil-sosyal" || path.startsWith("/rehber")
               ? 0.8
               : 0.7,
     };

@@ -90,7 +90,7 @@ export const yokdilSaglik: Article = {
       blocks: [
         {
           kind: "p",
-          text: "1 ayda YÖKDİL Sağlık kazanılıp kazanılamayacağı bugünkü puanına bağlıdır. Hâlihazırda 45–55 bandındaysan 4 haftalık yoğun bir odaklanma 55–65 barajını rahat geçirebilir; temelin daha zayıfsa 8–12 hafta gerekir. Hafta sonu tek oturuşta saatlerce çalışmak yerine her gün kısa ve düzenli tekrar yapmak çok daha kalıcı sonuç verir ([Cepeda ve ark., 2006](#kaynak-cepeda-2006)).",
+          text: "1 ayda YÖKDİL Sağlık kazanılıp kazanılamayacağı bugünkü puanına bağlıdır. Hâlihazırda 45–55 bandındaysan 4 haftalık yoğun bir odaklanma 55–65 barajını rahat geçirebilir; temelin daha zayıfsa 8–12 hafta gerekir. Hafta sonu tek oturuşta saatlerce çalışmak yerine her gün kısa ve düzenli tekrar yapmak çok daha kalıcı sonuç verir ([Cepeda ve ark., 2006](#kaynak-cepeda-2006)). Genişletilmiş plan ve PDF seçenekleri [YDS ve YÖKDİL çalışma programı](/yds-calisma-programi) sayfasında.",
         },
         {
           kind: "table",
@@ -110,7 +110,7 @@ export const yokdilSaglik: Article = {
       blocks: [
         {
           kind: "p",
-          text: "Programı rastgele kurmak yerine önce hangi bölümde kaç puan kaybettiğini ölç. Ardından [ücretsiz online deneme](/deneme) ile 180 dakikalık gerçek sınav temposunu dene. Hangi sınava girmen gerektiğinden emin değilsen [YDS mi YÖKDİL mi karşılaştırmasına](/yds-mi-yokdil-mi) göz atabilirsin.",
+          text: "Programı rastgele kurmak yerine önce hangi bölümde kaç puan kaybettiğini ölç. Ardından [ücretsiz online deneme](/deneme) ile 180 dakikalık gerçek sınav temposunu dene. Hangi sınava girmen gerektiğinden emin değilsen [YDS mi YÖKDİL mi karşılaştırmasına](/yds-mi-yokdil-mi), diğer alanlara hazırlanıyorsan [YÖKDİL Fen](/yokdil-fen) veya [YÖKDİL Sosyal](/yokdil-sosyal) rehberlerine göz atabilirsin.",
         },
         {
           kind: "cta",

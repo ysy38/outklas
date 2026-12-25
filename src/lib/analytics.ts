@@ -9,7 +9,8 @@ export type AnalyticsEventName =
   | "sign_up"
   | "login"
   | "begin_checkout"
-  | "purchase";
+  | "purchase"
+  | "pdf_download";
 
 declare global {
   interface Window {
