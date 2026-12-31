@@ -15,7 +15,8 @@ const privatePaths = [
   "/ilerleme",
   "/rapor",
   "/setler",
-  "/giris",
+  "/teshis-v2",
+  // /giris is intentionally allowed here so crawlers can read its noindex meta + X-Robots-Tag and drop parameterized URLs.
   "/dogrula",
   "/sifremi-unuttum",
   "/sifre-sifirla",

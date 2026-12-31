@@ -95,7 +95,7 @@ export const ydsCalismaProgrami: Article = {
         },
         {
           kind: "p",
-          text: "YÖKDİL’e hazırlanıyorsan temel program iskeleti aynıdır; yalnızca kelime evrenini kendi alanına çevirmen gerekir. Alanına özel kelime kümeleri ve soru ağırlıkları için [YÖKDİL Sağlık](/yokdil-saglik), [YÖKDİL Fen](/yokdil-fen) ve [YÖKDİL Sosyal](/yokdil-sosyal) rehberlerini kullanabilirsin.",
+          text: "YÖKDİL’e hazırlanıyorsan temel iskelet aynıdır; ancak soru ağırlıkları farklı olduğu için ayrı hazırladığımız [YÖKDİL çalışma programı](/yokdil-calisma-programi) sayfasını kullanman daha verimlidir. Kalan haftanı hesaplamak için [2027 YDS ve YÖKDİL takvimi](/yds-yokdil-takvimi) sayfasına bakabilir, alan kelimeleri için [YÖKDİL Sağlık](/yokdil-saglik), [YÖKDİL Fen](/yokdil-fen) ve [YÖKDİL Sosyal](/yokdil-sosyal) rehberlerine geçebilirsin.",
         },
       ],
     },
@@ -140,7 +140,7 @@ export const ydsCalismaProgrami: Article = {
     {
       question: "YÖKDİL çalışma programı YDS programından farklı mı?",
       answer:
-        "İskelet aynıdır, ağırlıklar farklıdır. YÖKDİL’de diyalog ve anlamca yakın cümle yoktur; çeviri 12, dil bilgisi 14 ve okuma 15 sorudur. Bu yüzden YÖKDİL programında çeviri tekniğine ve alanına (Sağlık, Fen veya Sosyal) özgü kelimelere daha erken ve fazla süre ayırmalısın.",
+        "İskelet aynıdır, ağırlıklar farklıdır. YÖKDİL’de diyalog ve anlamca yakın cümle yoktur; çeviri 12, dil bilgisi 14 ve okuma 15 sorudur. YÖKDİL’e özel 4, 8 ve 12 haftalık plan için [YÖKDİL çalışma programı](/yokdil-calisma-programi) sayfamıza bakabilirsin.",
     },
   ],
   sources: ["osym", "cepeda-2006", "dunlosky-2013", "webb-2007"],

@@ -4,6 +4,8 @@ export type TopicLink = { href: string; label: string; note: string };
 export const topicLinks: TopicLink[] = [
   { href: "/yds-hazirlik", label: "YDS ve YÖKDİL hazırlık", note: "Nereden başlanır, 5 adımlık çalışma döngüsü" },
   { href: "/yds-calisma-programi", label: "YDS ve YÖKDİL çalışma programı", note: "4, 8 ve 12 haftalık plan, günlük rutin ve ücretsiz kelime PDF’i" },
+  { href: "/yokdil-calisma-programi", label: "YÖKDİL çalışma programı", note: "Sağlık, Fen, Sosyal için 4–12 haftalık plan ve 55/65/70 hedefleri" },
+  { href: "/yds-yokdil-takvimi", label: "2027 YDS ve YÖKDİL sınav takvimi", note: "e-YDS, YDS, YÖKDİL başvuru tarihleri ve canlı geri sayım" },
   { href: "/yds-taktikleri", label: "YDS ve YÖKDİL taktikleri", note: "Üç kontrol, yaygın taktiklerin sınırı, 180 dakika planı" },
   { href: "/yds-sifirdan-hazirlik", label: "YDS’ye sıfırdan hazırlık", note: "Üç cümlelik yer tespiti, ilk 100 saat, 12 hafta" },
   { href: "/yds-70-80-90-nasil-alinir", label: "YDS’de 70, 80, 90", note: "Okuma tavanı, 56/64/72 doğru, band band bütçe" },

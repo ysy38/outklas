@@ -36,6 +36,7 @@ const footerColumns: { title: string; links: [string, string][]; columns?: numbe
       ["Blog", "/blog"],
       ["Ücretsiz deneme sınavı", "/deneme"],
       ["Puan hesapla", "/yds-puan-hesaplama"],
+      ["2027 sınav takvimi", "/yds-yokdil-takvimi"],
     ],
   },
   {
@@ -59,6 +60,10 @@ const footerColumns: { title: string; links: [string, string][]; columns?: numbe
     columns: 2,
     links: [
       ["YDS hazırlık", "/yds-hazirlik"],
+      ["YDS çalışma programı", "/yds-calisma-programi"],
+      ["YÖKDİL çalışma programı", "/yokdil-calisma-programi"],
+      ["YDS mi YÖKDİL mi?", "/yds-mi-yokdil-mi"],
+      ["YÖKDİL Sağlık", "/yokdil-saglik"],
       ["YDS taktikleri", "/yds-taktikleri"],
       ["Sıfırdan YDS", "/yds-sifirdan-hazirlik"],
       ["70, 80, 90 için", "/yds-70-80-90-nasil-alinir"],

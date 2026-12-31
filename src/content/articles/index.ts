@@ -6,6 +6,7 @@ import { taktikler } from "./taktikler";
 import { videoDersDevri } from "./video-ders-devri";
 import { ydsCalismaProgrami } from "./yds-calisma-programi";
 import { ydsMiYokdilMi } from "./yds-mi-yokdil-mi";
+import { yokdilCalismaProgrami } from "./yokdil-calisma-programi";
 import { yokdilFen } from "./yokdil-fen";
 import { yokdilSaglik } from "./yokdil-saglik";
 import { yokdilSosyal } from "./yokdil-sosyal";
@@ -13,6 +14,7 @@ import { yokdilSosyal } from "./yokdil-sosyal";
 export const articles = [
   hazirlik,
   ydsCalismaProgrami,
+  yokdilCalismaProgrami,
   taktikler,
   sifirdan,
   hedefPuan,
@@ -33,6 +35,7 @@ export {
   videoDersDevri,
   ydsCalismaProgrami,
   ydsMiYokdilMi,
+  yokdilCalismaProgrami,
   yokdilFen,
   yokdilSaglik,
   yokdilSosyal,

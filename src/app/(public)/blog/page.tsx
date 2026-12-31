@@ -52,6 +52,18 @@ const guides = [
     note: "Çalışma sırası, ilk 4 hafta planı ve temel gramer-kelime adımları.",
   },
   {
+    href: "/yds-calisma-programi",
+    kicker: "Çalışma Programı",
+    title: "YDS ve YÖKDİL çalışma programı: 4, 8 ve 12 haftalık plan",
+    note: "Günlük 50–60 dakikalık rutin, haftalık tablo ve ücretsiz Essential 100 PDF’i.",
+  },
+  {
+    href: "/yokdil-calisma-programi",
+    kicker: "YÖKDİL Programı",
+    title: "YÖKDİL çalışma programı: Sağlık, Fen ve Sosyal için plan",
+    note: "12 çeviri ve 14 dil bilgisi ağırlığına göre 55, 65 ve 70+ hedef programı.",
+  },
+  {
     href: "/yds-70-80-90-nasil-alinir",
     kicker: "Hedef Puan Stratejisi",
     title: "YDS’de 70, 80 ve 90: üç bant, üç hata bütçesi",

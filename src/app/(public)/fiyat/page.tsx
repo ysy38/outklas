@@ -96,9 +96,9 @@ export default async function PricingPage() {
 
       <div data-rise className="glass mt-10 rounded-[28px] border border-line p-5 sm:p-6">
         <h2 className="text-2xl">Yaklaşan sınavlar</h2>
-        <p className="mt-2 text-sm leading-6 text-muted">Tarihler ÖSYM’nin 2026 sınav takviminden alınmıştır. Bir değişiklik olursa osym.gov.tr’deki bilgi geçerlidir.</p>
+        <p className="mt-2 text-sm leading-6 text-muted">Tarihler ÖSYM’nin 2027 sınav takviminden alınmıştır. Bir değişiklik olursa osym.gov.tr’deki bilgi geçerlidir.</p>
         <ul className="mt-5 divide-y divide-line">
-          {upcoming.map((sitting) => {
+          {upcoming.slice(0, 6).map((sitting) => {
             const note = applyNote(sitting.applyFrom, sitting.applyUntil, sitting.lateApply);
             return (
               <li key={sitting.id} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
@@ -119,11 +119,14 @@ export default async function PricingPage() {
         </ul>
         {finished.length > 0 ? (
           <p className="border-t border-line pt-4 text-sm leading-6 text-muted">
-            {finished.map((row) => `${row.sitting.name} ${formatDay(row.sitting.date)} tarihinde yapıldı`).join(". ")}. 2026 takviminde bu sınavlar için başka oturum yok.
+            {finished.map((row) => `${row.sitting.name} ${formatDay(row.sitting.date)} tarihinde yapıldı`).join(". ")}. 2027 takviminde bu sınavlar için başka oturum yok.
           </p>
         ) : null}
-        <p className="mt-3 text-sm">
-          <a className="text-pine" href="https://www.osym.gov.tr/Sayfa/SinavTakvimi">
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <Link className="link-underline font-medium text-pine" href="/yds-yokdil-takvimi">
+            Tüm 2027 YDS, e-YDS ve YÖKDİL takvimi →
+          </Link>
+          <a className="link-underline text-muted hover:text-pine" href="https://www.osym.gov.tr/Sayfa/SinavTakvimi" target="_blank" rel="noopener noreferrer">
             ÖSYM sınav takvimi
           </a>
         </p>

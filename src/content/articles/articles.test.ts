@@ -5,6 +5,8 @@ import { paperBands, readingCeilingRows, targetSplit, targets } from "@/content/
 import { hazirlik } from "./hazirlik";
 import { hedefPuan } from "./hedef-puan";
 import { sifirdan } from "./sifirdan";
+import { ydsCalismaProgrami } from "./yds-calisma-programi";
+import { yokdilCalismaProgrami } from "./yokdil-calisma-programi";
 import { topicLinks } from "@/content/topics";
 import { correctsForScore } from "@/modules/exam/yds-points";
 import { ydsBlueprint } from "@/modules/exam/blueprint";
@@ -24,6 +26,7 @@ const publicPaths = new Set([
   "/rehber",
   "/yontem",
   "/yds-puan-hesaplama",
+  "/yds-yokdil-takvimi",
   ...[...sections].map((section) => `/rehber/${section}`),
   ...guides.map((guide) => `/${guide.slug}`),
   ...articles.map((article) => article.path),
@@ -106,6 +109,11 @@ describe("prep page intents", () => {
     expect(new Set(titles).size).toBe(3);
     const leads = [hazirlik.lead, sifirdan.lead, hedefPuan.lead];
     expect(new Set(leads).size).toBe(3);
+  });
+
+  it("keeps YDS and YÖKDİL study plans distinct", () => {
+    expect(`${ydsCalismaProgrami.title} ${ydsCalismaProgrami.accent}`).not.toBe(`${yokdilCalismaProgrami.title} ${yokdilCalismaProgrami.accent}`);
+    expect(ydsCalismaProgrami.lead).not.toBe(yokdilCalismaProgrami.lead);
   });
 });
 

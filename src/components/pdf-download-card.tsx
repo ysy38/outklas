@@ -3,7 +3,7 @@
 import { PrintButton } from "@/components/print-button";
 import { trackEvent } from "@/lib/analytics";
 
-export function PdfDownloadCard() {
+export function PdfDownloadCard({ campaign = "yds_calisma_programi" }: { campaign?: string }) {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pt-6 sm:px-5 print:hidden">
       <div className="glass flex flex-col gap-4 rounded-[28px] border border-pine/25 bg-card/80 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
@@ -23,7 +23,7 @@ export function PdfDownloadCard() {
                 collection_id: "essential_100",
                 collection_version: "1.0",
                 utm_source: "organic_search",
-                utm_campaign: "yds_calisma_programi",
+                utm_campaign: campaign,
               })
             }
             className="rounded-full border border-pine px-5 py-2.5 text-sm font-medium text-pine transition hover:bg-pine hover:text-cream"
